@@ -62,12 +62,13 @@
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
   a { color: inherit; }
   a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 8px; }
+  .tile:focus-visible { outline-color: var(--ink); border-radius: 30px; }
   .skip { position: absolute; left: -999px; }
   .skip:focus { left: 12px; top: 12px; background: var(--lift); padding: 8px 12px; z-index: 5; }
 
-  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 22px 0 0; font-size: 15px; }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; padding: 22px 0 0; font-size: 15px; }
   .top .me { font-weight: 700; text-decoration: none; white-space: nowrap; }
-  .top nav { display: flex; gap: 20px; overflow-x: auto; scrollbar-width: none; }
+  .top nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
   .top nav a { color: var(--ink-2); text-decoration: none; white-space: nowrap; }
   .top nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 
@@ -93,7 +94,7 @@
   .tile:hover .go { text-decoration: underline; text-underline-offset: 4px; }
   .tile img { width: 60px; height: 60px; border-radius: 22.37%; display: block; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12), 0 6px 14px rgba(0, 0, 0, 0.18); }
   .tile .id { display: flex; align-items: center; gap: 14px; }
-  .tile h3 { margin: 0; font-size: 19px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; }
+  .tile h2 { margin: 0; font-size: 19px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; }
   .tile .what { margin: 3px 0 0; font-size: 15px; line-height: 1.3; opacity: 0.86; }
   .tile .num { display: block; font-size: 46px; line-height: 0.95; letter-spacing: -0.035em; font-weight: 800; font-variation-settings: "wdth" 84; }
   .tile .cap { display: block; margin-top: 6px; font-size: 15px; line-height: 1.3; opacity: 0.9; }
@@ -101,7 +102,7 @@
 
   .t-shlok { grid-column: span 2; grid-row: span 2; background: var(--saffron); color: var(--saffron-ink); padding: 30px; }
   .t-shlok img { width: 92px; height: 92px; }
-  .t-shlok h3 { font-size: 26px; }
+  .t-shlok h2 { font-size: 26px; }
   .t-shlok .what { font-size: 17px; max-width: 22em; }
   .t-shlok .num { font-size: clamp(84px, 13vw, 156px); }
   .t-shlok .cap { font-size: 18px; }
@@ -128,7 +129,7 @@
   .rows { list-style: none; margin: 0; padding: 0; }
   .rows > li { border-top: 1px solid var(--rule); padding: 13px 0; }
   .job { display: grid; grid-template-columns: 150px minmax(0, 1fr); column-gap: 20px; }
-  .job time { font-size: 15px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .job .when { font-size: 15px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
   .job h3 { margin: 0; font-size: 18px; font-weight: 700; }
   .job h3 span { font-weight: 400; color: var(--ink-2); }
   .job p { margin: 2px 0 0; font-size: 16px; color: var(--ink-2); max-width: 40em; }
@@ -161,7 +162,7 @@
   .post span { display: block; font-weight: 400; font-size: 15px; color: var(--ink-2); }
 
   .contact { padding: 72px 0 26px; }
-  .contact a.mail { display: inline-block; font-size: clamp(30px, 6.4vw, 72px); line-height: 1; letter-spacing: -0.035em; font-weight: 700; font-variation-settings: "wdth" 84; text-decoration-thickness: 3px; text-underline-offset: 8px; overflow-wrap: anywhere; }
+  .contact a.mail { display: inline-block; font-size: clamp(24px, 6.4vw, 72px); line-height: 1; letter-spacing: -0.035em; font-weight: 700; font-variation-settings: "wdth" 84; text-decoration-thickness: 3px; text-underline-offset: 8px; overflow-wrap: anywhere; }
   .contact p { margin: 14px 0 0; color: var(--ink-2); font-size: 16px; }
   footer { padding: 18px 0 34px; font-size: 14px; color: var(--ink-2); border-top: 1px solid var(--rule); }
 
@@ -173,7 +174,7 @@
     .tile { border-radius: 26px; padding: 18px; min-height: 196px; }
     .t-shlok { grid-row: auto; padding: 20px; min-height: 0; }
     .t-shlok img { width: 60px; height: 60px; }
-    .t-shlok h3 { font-size: 19px; }
+    .t-shlok h2 { font-size: 19px; }
     .t-shlok .what { font-size: 15px; }
     .t-shlok .num { font-size: 76px; }
     .t-shlok .cap { font-size: 15px; padding-bottom: 26px; }
@@ -225,7 +226,7 @@
         <a class="tile t-shlok" href="https://apps.apple.com/app/id6840352548" rel="noopener">
           <div class="id">
             <img src="assets/shlokdeep.png" alt="" width="256" height="256">
-            <div><h3>ShlokDeep: Bhagavad Gita</h3><p class="what">An offline Gita reader in English, Hindi and Gujarati.</p></div>
+            <div><h2>ShlokDeep: Bhagavad Gita</h2><p class="what">An offline Gita reader in English, Hindi and Gujarati.</p></div>
           </div>
           <div><span class="num">700</span><span class="cap">verses, all free. Live since November 2026.</span></div>
           <span class="go">App Store</span>
@@ -233,7 +234,7 @@
         <a class="tile t-record" href="https://apps.apple.com/app/id1479495628" rel="noopener">
           <div class="id">
             <img src="assets/record-me.png" alt="" width="256" height="256">
-            <div><h3>Record Me</h3><p class="what">A voice recorder that transcribes on your phone.</p></div>
+            <div><h2>Record Me</h2><p class="what">A voice recorder that transcribes on your phone.</p></div>
           </div>
           <div><span class="num">Since 2019</span><span class="cap">Rebuilt in SwiftUI and SwiftData for 2.0.</span></div>
           <span class="go">App Store</span>
@@ -241,7 +242,7 @@
         <a class="tile t-math" href="https://apps.apple.com/app/id1456677395" rel="noopener">
           <div class="id">
             <img src="assets/math-practice.png" alt="" width="256" height="256">
-            <div><h3>Math Practice</h3><p class="what">Times-tables games for ages 6 to 10.</p></div>
+            <div><h2>Math Practice</h2><p class="what">Times-tables games for ages 6 to 10.</p></div>
           </div>
           <div><span class="num">8K–12K</span><span class="cap">weekly downloads at its 2019 peak.</span></div>
           <span class="go">App Store</span>
@@ -249,7 +250,7 @@
         <a class="tile t-genius" href="https://apps.apple.com/app/id6755643086" rel="noopener">
           <div class="id">
             <img src="assets/recipe-genius.png" alt="" width="256" height="256">
-            <div><h3>Recipe Genius AI</h3><p class="what">Recipes from Apple's on-device model.</p></div>
+            <div><h2>Recipe Genius AI</h2><p class="what">Recipes from Apple's on-device model.</p></div>
           </div>
           <div><span class="num">v1.5</span><span class="cap">Live since November 2025.</span></div>
           <span class="go">App Store</span>
@@ -266,14 +267,14 @@
           <div class="axis" aria-hidden="true"><span>Nov 2018</span><span>2021</span><span>2023</span><span>2025</span><span>today</span></div>
           <div class="key" aria-hidden="true"><span><b class="coles"></b>Coles group</span><span><b></b>Everyone else</span></div>
           <ul class="rows">
-            <li class="job"><time>Feb 2025 – now</time><div><h3>Coles <span>Senior iOS Developer</span></h3><p>Server-driven digital media components used across the Coles app.</p></div></li>
-            <li class="job"><time>Jun 2024 – Feb 2025</time><div><h3>ANZ <span>Senior iOS Developer, ANZx</span></h3><p>Cards squad: expired card flow, digital-only card and card delivery tracking, built in SwiftUI.</p></div></li>
-            <li class="job"><time>Mar – Jun 2024</time><div><h3>Latitude Finance <span>Senior iOS Developer</span></h3><p>Lead iOS developer for push notifications: first release in 8 weeks, rich notifications 4 weeks later.</p></div></li>
-            <li class="job"><time>Jul 2022 – Mar 2024</time><div><h3>Coles <span>Senior iOS Developer, Lead</span></h3><p>Led the iOS squad from estimate to App Store release. Brought SwiftUI into the app.</p></div></li>
-            <li class="job"><time>Feb – Jul 2022</time><div><h3>Optus <span>Senior iOS Developer</span></h3><p>Rewards interface drawn in Core Graphics; split the app into modules.</p></div></li>
-            <li class="job"><time>Jun 2021 – Feb 2022</time><div><h3>Coles Express <span>Senior iOS Developer</span></h3><p>A fuel payment app from the first commit to its App Store launch.</p></div></li>
-            <li class="job"><time>Jun 2020 – Jun 2021</time><div><h3>AGL <span>iOS Developer</span></h3><p>Battery usage charts and the app's first SwiftUI widgets.</p></div></li>
-            <li class="job"><time>Nov 2018 – May 2020</time><div><h3>Foil Music <span>iOS Developer</span></h3><p>Real-time audio and MIDI for a music-learning app, with a team in four countries.</p></div></li>
+            <li class="job"><span class="when">Feb 2025 – now</span><div><h3>Coles <span>Senior iOS Developer</span></h3><p>Server-driven digital media components used across the Coles app.</p></div></li>
+            <li class="job"><span class="when">Jun 2024 – Feb 2025</span><div><h3>ANZ <span>Senior iOS Developer, ANZx</span></h3><p>Cards squad: expired card flow, digital-only card and card delivery tracking, built in SwiftUI.</p></div></li>
+            <li class="job"><span class="when">Mar – Jun 2024</span><div><h3>Latitude Finance <span>Senior iOS Developer</span></h3><p>Lead iOS developer for push notifications: first release in 8 weeks, rich notifications 4 weeks later.</p></div></li>
+            <li class="job"><span class="when">Jul 2022 – Mar 2024</span><div><h3>Coles <span>Senior iOS Developer, Lead</span></h3><p>Led the iOS squad from estimate to App Store release. Brought SwiftUI into the app.</p></div></li>
+            <li class="job"><span class="when">Feb – Jul 2022</span><div><h3>Optus <span>Senior iOS Developer</span></h3><p>Rewards interface drawn in Core Graphics; split the app into modules.</p></div></li>
+            <li class="job"><span class="when">Jun 2021 – Feb 2022</span><div><h3>Coles Express <span>Senior iOS Developer</span></h3><p>A fuel payment app from the first commit to its App Store launch.</p></div></li>
+            <li class="job"><span class="when">Jun 2020 – Jun 2021</span><div><h3>AGL <span>iOS Developer</span></h3><p>Battery usage charts and the app's first SwiftUI widgets.</p></div></li>
+            <li class="job"><span class="when">Nov 2018 – May 2020</span><div><h3>Foil Music <span>iOS Developer</span></h3><p>Real-time audio and MIDI for a music-learning app, with a team in four countries.</p></div></li>
           </ul>
         </div>
       </section>
@@ -308,7 +309,7 @@
           <ol class="steps">
             <li><h3>Agents write</h3><p>A lead model plans and briefs. Cheaper models write the code.</p></li>
             <li><h3>A script checks the rules</h3><p>34 decision records across three apps end in must and never rules. A script runs them before every commit.</p></li>
-            <li><h3>Another model family reviews</h3><p>Data, purchases, concurrency and security go to a model from a different lab than the writer.</p></li>
+            <li><h3>Another model family reviews</h3><p>A fresh session reviews every change. Data, purchases, concurrency and security go to a model from a different lab.</p></li>
             <li><h3>I see it on a device</h3><p>No screen is done until it has run on a simulator or a phone, with screenshots in the pull request.</p></li>
           </ol>
           <div class="lesson">
