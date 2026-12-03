@@ -1,454 +1,344 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Priyans Brahmbhatt - Senior iOS Developer</title>
-    <meta name="description" content="Senior iOS Developer specializing in Swift, SwiftUI, and building high-performing apps with millions of users.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Priyans Brahmbhatt, senior iOS engineer in Melbourne</title>
+<meta name="description" content="Senior iOS engineer in Melbourne. I ship SwiftUI apps and the agent tooling that builds them.">
+<link rel="canonical" href="https://priyans.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://priyans.com/">
+<meta property="og:title" content="Priyans Brahmbhatt, senior iOS engineer in Melbourne">
+<meta property="og:description" content="Senior iOS engineer in Melbourne. I ship SwiftUI apps and the agent tooling that builds them.">
+<meta name="theme-color" content="#f6f6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111014" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="assets/fonts/BricolageGrotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face {
+    font-family: "Bricolage Grotesque";
+    src: url("assets/fonts/BricolageGrotesque-latin.woff2") format("woff2");
+    font-weight: 300 800;
+    font-stretch: 75% 100%;
+    font-display: swap;
+  }
+  :root {
+    color-scheme: light dark;
+    --paper: #f6f6f8;
+    --ink: #17131f;
+    --ink-2: #5d5868;
+    --rule: rgba(23, 19, 31, 0.16);
+    --lift: #ffffff;
+    --saffron: #f7e2bf;
+    --saffron-ink: #47240a;
+    --record: #17191b;
+    --record-red: #ee4540;
+    --practice: #713897;
+    --genius: #0b5a31;
+    --genius-ink: #f6ecd0;
+    --tile-edge: transparent;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #111014;
+      --ink: #f4f1f8;
+      --ink-2: #aaa4b6;
+      --rule: rgba(244, 241, 248, 0.2);
+      --lift: #1d1b22;
+      --tile-edge: rgba(255, 255, 255, 0.14);
+    }
+  }
 
-        :root {
-            --primary: #007AFF;
-            --text: #1d1d1f;
-            --text-secondary: #86868b;
-            --background: #ffffff;
-            --card-bg: #f5f5f7;
-            --border: #d2d2d7;
-        }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); }
+  .page {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 17px;
+    line-height: 1.45;
+    font-variation-settings: "wdth" 100;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  a { color: inherit; }
+  a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 8px; }
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: 12px; top: 12px; background: var(--lift); padding: 8px 12px; z-index: 5; }
 
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            line-height: 1.6;
-            color: var(--text);
-            background: var(--background);
-        }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 22px 0 0; font-size: 15px; }
+  .top .me { font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .top nav { display: flex; gap: 20px; overflow-x: auto; scrollbar-width: none; }
+  .top nav a { color: var(--ink-2); text-decoration: none; white-space: nowrap; }
+  .top nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) 232px; gap: 40px; align-items: end; padding: 54px 0 34px; }
+  .hero h1 {
+    margin: 0;
+    font-size: clamp(40px, 6.6vw, 76px);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+    font-variation-settings: "wdth" 86;
+    text-wrap: balance;
+  }
+  .hero aside img { width: 96px; height: 96px; border-radius: 26px; display: block; margin-bottom: 14px; }
+  .hero aside p { margin: 0; font-size: 16px; line-height: 1.4; color: var(--ink-2); }
 
-        /* Header */
-        header {
-            padding: 20px 0;
-            border-bottom: 1px solid var(--border);
-            position: sticky;
-            top: 0;
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(10px);
-            z-index: 100;
-        }
+  .shelf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(236px, auto); gap: 16px; }
+  .tile {
+    position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+    padding: 22px; border-radius: 30px; text-decoration: none; overflow: hidden;
+    box-shadow: inset 0 0 0 1px var(--tile-edge);
+  }
+  .tile:hover .go { text-decoration: underline; text-underline-offset: 4px; }
+  .tile img { width: 60px; height: 60px; border-radius: 22.37%; display: block; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12), 0 6px 14px rgba(0, 0, 0, 0.18); }
+  .tile .id { display: flex; align-items: center; gap: 14px; }
+  .tile h3 { margin: 0; font-size: 19px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; }
+  .tile .what { margin: 3px 0 0; font-size: 15px; line-height: 1.3; opacity: 0.86; }
+  .tile .num { display: block; font-size: 46px; line-height: 0.95; letter-spacing: -0.035em; font-weight: 800; font-variation-settings: "wdth" 84; }
+  .tile .cap { display: block; margin-top: 6px; font-size: 15px; line-height: 1.3; opacity: 0.9; }
+  .tile .go { position: absolute; right: 22px; bottom: 20px; font-size: 14px; font-weight: 700; }
 
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+  .t-shlok { grid-column: span 2; grid-row: span 2; background: var(--saffron); color: var(--saffron-ink); padding: 30px; }
+  .t-shlok img { width: 92px; height: 92px; }
+  .t-shlok h3 { font-size: 26px; }
+  .t-shlok .what { font-size: 17px; max-width: 22em; }
+  .t-shlok .num { font-size: clamp(84px, 13vw, 156px); }
+  .t-shlok .cap { font-size: 18px; }
+  .t-shlok .go { right: 30px; bottom: 28px; }
+  .t-record { grid-column: span 2; background: var(--record); color: #ffffff; }
+  .t-record .num { color: var(--record-red); filter: brightness(1.12); }
+  .t-math { background: var(--practice); color: #ffffff; }
+  .t-genius { background: var(--genius); color: var(--genius-ink); }
+  .t-math .cap, .t-genius .cap { padding-bottom: 26px; }
+  .t-math .id, .t-genius .id { flex-direction: column; align-items: flex-start; gap: 12px; }
 
-        .logo {
-            font-weight: 700;
-            font-size: 1.25rem;
-            color: var(--text);
-            text-decoration: none;
-        }
+  .block { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 40px; padding: 64px 0 0; }
+  .block > h2 { margin: 0; font-size: 34px; line-height: 1; letter-spacing: -0.03em; font-weight: 700; font-variation-settings: "wdth" 88; }
+  .block > h2 + div > .say { margin: 0 0 22px; font-size: 24px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 600; text-wrap: balance; max-width: 26em; }
 
-        .nav-links {
-            display: flex;
-            gap: 32px;
-            list-style: none;
-        }
+  .span { display: flex; height: 46px; gap: 3px; }
+  .span i { display: block; border-radius: 8px; border: 1.5px solid var(--ink); min-width: 6px; }
+  .span i.coles { background: var(--ink); }
+  .axis { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-2); margin: 6px 0 0; font-variant-numeric: tabular-nums; }
+  .key { display: flex; gap: 18px; font-size: 14px; color: var(--ink-2); margin: 10px 0 18px; }
+  .key b { display: inline-block; width: 22px; height: 12px; border-radius: 4px; border: 1.5px solid var(--ink); vertical-align: -1px; margin-right: 6px; }
+  .key b.coles { background: var(--ink); }
 
-        .nav-links a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: color 0.2s;
-        }
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .rows > li { border-top: 1px solid var(--rule); padding: 13px 0; }
+  .job { display: grid; grid-template-columns: 150px minmax(0, 1fr); column-gap: 20px; }
+  .job time { font-size: 15px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .job h3 { margin: 0; font-size: 18px; font-weight: 700; }
+  .job h3 span { font-weight: 400; color: var(--ink-2); }
+  .job p { margin: 2px 0 0; font-size: 16px; color: var(--ink-2); max-width: 40em; }
 
-        .nav-links a:hover {
-            color: var(--primary);
-        }
+  .study { display: grid; grid-template-columns: 52px minmax(0, 1fr) 190px; column-gap: 18px; align-items: start; text-decoration: none; }
+  .study img { width: 52px; height: 52px; border-radius: 22.37%; box-shadow: 0 0 0 1px rgba(128, 128, 128, 0.25); }
+  .study h3 { margin: 0; font-size: 22px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 700; }
+  .study p { margin: 5px 0 0; font-size: 16px; color: var(--ink-2); max-width: 36em; }
+  .study .proof { text-align: right; }
+  .study .proof b { display: block; font-size: 38px; line-height: 1; letter-spacing: -0.03em; font-weight: 800; font-variation-settings: "wdth" 84; }
+  .study .proof span { font-size: 14px; color: var(--ink-2); }
 
-        /* Hero Section */
-        .hero {
-            padding: 80px 0;
-            text-align: center;
-        }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; counter-reset: step; }
+  .steps li { position: relative; padding: 0 18px 0 0; counter-increment: step; }
+  .steps li::before {
+    content: counter(step); display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%;
+    background: var(--ink); color: var(--paper); font-weight: 800; font-size: 17px; position: relative; z-index: 1;
+  }
+  .steps li::after { content: ""; position: absolute; left: 38px; right: 0; top: 18px; border-top: 2px solid var(--ink); }
+  .steps li:last-child::after { display: none; }
+  .steps h3 { margin: 12px 0 0; font-size: 18px; line-height: 1.2; font-weight: 700; }
+  .steps p { margin: 4px 0 0; font-size: 15px; line-height: 1.38; color: var(--ink-2); }
+  .lesson { margin: 30px 0 0; padding: 26px 28px; border-radius: 30px; background: var(--lift); box-shadow: inset 0 0 0 1px var(--rule); }
+  .lesson p { margin: 0; font-size: clamp(22px, 3.2vw, 32px); line-height: 1.1; letter-spacing: -0.025em; font-weight: 700; font-variation-settings: "wdth" 88; text-wrap: balance; }
+  .lesson small { display: block; margin-top: 10px; font-size: 14px; color: var(--ink-2); }
 
-        .hero h1 {
-            font-size: 3rem;
-            font-weight: 700;
-            margin-bottom: 16px;
-            letter-spacing: -0.02em;
-        }
+  .post { display: grid; grid-template-columns: 150px minmax(0, 1fr); column-gap: 20px; }
+  .post time { font-size: 15px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .post a, .post div { font-size: 18px; font-weight: 600; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .post span { display: block; font-weight: 400; font-size: 15px; color: var(--ink-2); }
 
-        .hero .subtitle {
-            font-size: 1.5rem;
-            color: var(--primary);
-            font-weight: 600;
-            margin-bottom: 24px;
-        }
+  .contact { padding: 72px 0 26px; }
+  .contact a.mail { display: inline-block; font-size: clamp(30px, 6.4vw, 72px); line-height: 1; letter-spacing: -0.035em; font-weight: 700; font-variation-settings: "wdth" 84; text-decoration-thickness: 3px; text-underline-offset: 8px; overflow-wrap: anywhere; }
+  .contact p { margin: 14px 0 0; color: var(--ink-2); font-size: 16px; }
+  footer { padding: 18px 0 34px; font-size: 14px; color: var(--ink-2); border-top: 1px solid var(--rule); }
 
-        .hero p {
-            font-size: 1.1rem;
-            color: var(--text-secondary);
-            max-width: 600px;
-            margin: 0 auto 32px;
-        }
-
-        .hero-links {
-            display: flex;
-            justify-content: center;
-            gap: 16px;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 12px 24px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 0.95rem;
-            transition: all 0.2s;
-        }
-
-        .btn-primary {
-            background: var(--primary);
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background: #0056b3;
-        }
-
-        .btn-secondary {
-            background: var(--card-bg);
-            color: var(--text);
-        }
-
-        .btn-secondary:hover {
-            background: #e8e8ed;
-        }
-
-        /* Sections */
-        section {
-            padding: 60px 0;
-        }
-
-        section h2 {
-            font-size: 2rem;
-            font-weight: 700;
-            margin-bottom: 32px;
-            letter-spacing: -0.01em;
-        }
-
-        /* About */
-        .about-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            align-items: start;
-        }
-
-        .about-text p {
-            color: var(--text-secondary);
-            margin-bottom: 16px;
-        }
-
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-        }
-
-        .skill-tag {
-            background: var(--card-bg);
-            padding: 10px 16px;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            text-align: center;
-        }
-
-        /* Experience */
-        .experience-list {
-            display: flex;
-            flex-direction: column;
-            gap: 24px;
-        }
-
-        .experience-item {
-            background: var(--card-bg);
-            padding: 24px;
-            border-radius: 12px;
-        }
-
-        .experience-item h3 {
-            font-size: 1.1rem;
-            font-weight: 600;
-            margin-bottom: 4px;
-        }
-
-        .experience-item .company {
-            color: var(--primary);
-            font-weight: 500;
-            margin-bottom: 4px;
-        }
-
-        .experience-item .date {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-            margin-bottom: 12px;
-        }
-
-        .experience-item p {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-        }
-
-        /* Apps */
-        .apps-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 24px;
-        }
-
-        .app-card {
-            background: var(--card-bg);
-            padding: 32px;
-            border-radius: 16px;
-            text-align: center;
-        }
-
-        .app-icon {
-            width: 80px;
-            height: 80px;
-            background: linear-gradient(135deg, var(--primary), #5856d6);
-            border-radius: 18px;
-            margin: 0 auto 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2rem;
-        }
-
-        .app-card h3 {
-            font-size: 1.25rem;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-
-        .app-card p {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            margin-bottom: 16px;
-        }
-
-        .app-card .btn {
-            width: 100%;
-            justify-content: center;
-        }
-
-        /* Contact */
-        .contact {
-            background: var(--card-bg);
-            border-radius: 16px;
-            padding: 48px;
-            text-align: center;
-        }
-
-        .contact h2 {
-            margin-bottom: 16px;
-        }
-
-        .contact p {
-            color: var(--text-secondary);
-            margin-bottom: 32px;
-        }
-
-        .contact-links {
-            display: flex;
-            justify-content: center;
-            gap: 16px;
-            flex-wrap: wrap;
-        }
-
-        /* Footer */
-        footer {
-            padding: 32px 0;
-            text-align: center;
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-            border-top: 1px solid var(--border);
-        }
-
-        /* Mobile */
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-
-            .hero h1 {
-                font-size: 2rem;
-            }
-
-            .hero .subtitle {
-                font-size: 1.2rem;
-            }
-
-            .about-content {
-                grid-template-columns: 1fr;
-            }
-
-            .contact {
-                padding: 32px 24px;
-            }
-        }
-    </style>
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 22px; padding: 36px 0 26px; }
+    .hero aside { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: center; }
+    .hero aside img { width: 64px; height: 64px; border-radius: 18px; margin: 0; }
+    .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; gap: 12px; }
+    .tile { border-radius: 26px; padding: 18px; min-height: 196px; }
+    .t-shlok { grid-row: auto; padding: 20px; min-height: 0; }
+    .t-shlok img { width: 60px; height: 60px; }
+    .t-shlok h3 { font-size: 19px; }
+    .t-shlok .what { font-size: 15px; }
+    .t-shlok .num { font-size: 76px; }
+    .t-shlok .cap { font-size: 15px; padding-bottom: 26px; }
+    .t-shlok .go { right: 18px; bottom: 18px; }
+    .t-record .cap { padding-bottom: 26px; }
+    .tile .go { right: 18px; bottom: 18px; }
+    .tile .num { font-size: 40px; }
+    .block { grid-template-columns: 1fr; gap: 16px; padding-top: 48px; }
+    .block > h2 { font-size: 30px; }
+    .block > h2 + div > .say { font-size: 20px; }
+    .job, .post { grid-template-columns: 1fr; }
+    .study { grid-template-columns: 44px minmax(0, 1fr); }
+    .study img { width: 44px; height: 44px; }
+    .study .proof { grid-column: 2; text-align: left; margin-top: 10px; }
+    .study .proof b { font-size: 30px; display: inline; margin-right: 6px; }
+    .steps { grid-template-columns: 1fr; gap: 0; }
+    .steps li { padding: 0 0 22px 54px; }
+    .steps li::before { position: absolute; left: 0; top: 0; }
+    .steps li::after { left: 18px; right: auto; top: 38px; bottom: 0; border-top: 0; border-left: 2px solid var(--ink); }
+    .steps h3 { margin-top: 0; padding-top: 7px; }
+  }
+</style>
 </head>
 <body>
-    <header>
-        <nav class="container">
-            <a href="#" class="logo">Priyans</a>
-            <ul class="nav-links">
-                <li><a href="#about">About</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#apps">Apps</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
+<div class="page">
+  <a class="skip" href="#apps">Skip to apps</a>
+  <div class="wrap">
+    <header class="top">
+      <a class="me" href="#top">Priyans Brahmbhatt</a>
+      <nav aria-label="Sections">
+        <a href="#apps">Apps</a>
+        <a href="#work">Work</a>
+        <a href="#studies">Case studies</a>
+        <a href="#agents">AI agents</a>
+        <a href="#writing">Writing</a>
+      </nav>
     </header>
 
-    <main>
-        <section class="hero">
-            <div class="container">
-                <h1>Priyans Brahmbhatt</h1>
-                <p class="subtitle">Senior iOS Developer</p>
-                <p>Building high-performing iOS applications with millions of users. Specializing in Swift, SwiftUI, and creating intuitive, scalable solutions.</p>
-                <div class="hero-links">
-                    <a href="mailto:priyans05@gmail.com" class="btn btn-primary">Get in Touch</a>
-                    <a href="https://au.linkedin.com/in/priyans-brahmbhatt-683114129" target="_blank" class="btn btn-secondary">LinkedIn</a>
-                    <a href="https://medium.com/@priyans05" target="_blank" class="btn btn-secondary">Blog</a>
-                </div>
-            </div>
-        </section>
+    <main id="top">
+      <section class="hero">
+        <h1>Senior iOS engineer in Melbourne. I ship SwiftUI apps and the agent tooling that builds them.</h1>
+        <aside>
+          <img src="assets/priyans.jpg" alt="Priyans Brahmbhatt" width="300" height="300">
+          <p>Eight years of professional iOS for retail, banking, telco and energy. These four apps are mine, and all four are on the App Store.</p>
+        </aside>
+      </section>
 
-        <section id="about">
-            <div class="container">
-                <h2>About Me</h2>
-                <div class="about-content">
-                    <div class="about-text">
-                        <p>I'm an accomplished Senior iOS Developer with a proven track record of delivering high-performing applications, consistently achieving 4.7 to 5-star ratings on the App Store.</p>
-                        <p>With experience building and enhancing applications used by millions, I specialize in Swift, SwiftUI, Combine, and cutting-edge iOS technologies to create user-centric solutions.</p>
-                        <p>I'm passionate about mentoring teams and sharing knowledge through blogging, contributing to both my colleagues and the iOS development community.</p>
-                    </div>
-                    <div class="skills">
-                        <div class="skills-grid">
-                            <div class="skill-tag">Swift</div>
-                            <div class="skill-tag">SwiftUI</div>
-                            <div class="skill-tag">UIKit</div>
-                            <div class="skill-tag">Combine</div>
-                            <div class="skill-tag">Core Data</div>
-                            <div class="skill-tag">MVVM</div>
-                            <div class="skill-tag">Unit Testing</div>
-                            <div class="skill-tag">CI/CD</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+      <section id="apps" class="shelf" aria-label="Apps on the App Store">
+        <a class="tile t-shlok" href="https://apps.apple.com/app/id6840352548" rel="noopener">
+          <div class="id">
+            <img src="assets/shlokdeep.png" alt="" width="256" height="256">
+            <div><h3>ShlokDeep: Bhagavad Gita</h3><p class="what">An offline Gita reader in English, Hindi and Gujarati.</p></div>
+          </div>
+          <div><span class="num">700</span><span class="cap">verses, all free. Live since November 2026.</span></div>
+          <span class="go">App Store</span>
+        </a>
+        <a class="tile t-record" href="https://apps.apple.com/app/id1479495628" rel="noopener">
+          <div class="id">
+            <img src="assets/record-me.png" alt="" width="256" height="256">
+            <div><h3>Record Me</h3><p class="what">A voice recorder that transcribes on your phone.</p></div>
+          </div>
+          <div><span class="num">Since 2019</span><span class="cap">Rebuilt in SwiftUI and SwiftData for 2.0.</span></div>
+          <span class="go">App Store</span>
+        </a>
+        <a class="tile t-math" href="https://apps.apple.com/app/id1456677395" rel="noopener">
+          <div class="id">
+            <img src="assets/math-practice.png" alt="" width="256" height="256">
+            <div><h3>Math Practice</h3><p class="what">Times-tables games for ages 6 to 10.</p></div>
+          </div>
+          <div><span class="num">8K–12K</span><span class="cap">weekly downloads at its 2019 peak.</span></div>
+          <span class="go">App Store</span>
+        </a>
+        <a class="tile t-genius" href="https://apps.apple.com/app/id6755643086" rel="noopener">
+          <div class="id">
+            <img src="assets/recipe-genius.png" alt="" width="256" height="256">
+            <div><h3>Recipe Genius AI</h3><p class="what">Recipes from Apple's on-device model.</p></div>
+          </div>
+          <div><span class="num">v1.5</span><span class="cap">Live since November 2025.</span></div>
+          <span class="go">App Store</span>
+        </a>
+      </section>
 
-        <section id="experience" style="background: var(--card-bg);">
-            <div class="container">
-                <h2>Experience</h2>
-                <div class="experience-list">
-                    <div class="experience-item" style="background: white;">
-                        <h3>Senior iOS Developer</h3>
-                        <div class="company">Coles</div>
-                        <div class="date">Feb 2025 - Present</div>
-                        <p>Building scalable, server-driven digital media experiences. Architecting reusable components, leading API contract definitions, and championing Siri Shortcuts integration.</p>
-                    </div>
-                    <div class="experience-item" style="background: white;">
-                        <h3>Senior iOS Developer</h3>
-                        <div class="company">ANZ Bank (ANZx)</div>
-                        <div class="date">Jun 2024 - Feb 2025</div>
-                        <p>Contributed to the Cards squad, delivering seamless card-related features including SwiftUI adoption, expired card flows, and card delivery tracking.</p>
-                    </div>
-                    <div class="experience-item" style="background: white;">
-                        <h3>Senior iOS Developer</h3>
-                        <div class="company">Latitude Finance</div>
-                        <div class="date">Mar 2024 - Jun 2024</div>
-                        <p>Led iOS development for notification features powered by Salesforce APIs. Delivered MVP within 8 weeks with rich notification support.</p>
-                    </div>
-                    <div class="experience-item" style="background: white;">
-                        <h3>Previous Roles</h3>
-                        <div class="company">Coles, Optus, Coles Express, AGL, Foil Music</div>
-                        <div class="date">2018 - 2024</div>
-                        <p>Led development of key features, pioneered SwiftUI integration, built apps from scratch, and collaborated with international teams across multiple industries.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+      <section class="block" id="work">
+        <h2>Work</h2>
+        <div>
+          <p class="say">Eight years, eight engagements, three of them with the Coles group.</p>
+          <div class="span" role="img" aria-label="Timeline from November 2018 to today. Foil Music 18 months, AGL 12, Coles Express 8, Optus 5, Coles 20, Latitude 3, ANZ 8, Coles 22 and counting.">
+            <i style="flex:18"></i><i style="flex:12"></i><i class="coles" style="flex:8"></i><i style="flex:5"></i><i class="coles" style="flex:20"></i><i style="flex:3"></i><i style="flex:8"></i><i class="coles" style="flex:22"></i>
+          </div>
+          <div class="axis" aria-hidden="true"><span>Nov 2018</span><span>2021</span><span>2023</span><span>2025</span><span>today</span></div>
+          <div class="key" aria-hidden="true"><span><b class="coles"></b>Coles group</span><span><b></b>Everyone else</span></div>
+          <ul class="rows">
+            <li class="job"><time>Feb 2025 – now</time><div><h3>Coles <span>Senior iOS Developer</span></h3><p>Server-driven digital media components used across the Coles app.</p></div></li>
+            <li class="job"><time>Jun 2024 – Feb 2025</time><div><h3>ANZ <span>Senior iOS Developer, ANZx</span></h3><p>Cards squad: expired card flow, digital-only card and card delivery tracking, built in SwiftUI.</p></div></li>
+            <li class="job"><time>Mar – Jun 2024</time><div><h3>Latitude Finance <span>Senior iOS Developer</span></h3><p>Lead iOS developer for push notifications: first release in 8 weeks, rich notifications 4 weeks later.</p></div></li>
+            <li class="job"><time>Jul 2022 – Mar 2024</time><div><h3>Coles <span>Senior iOS Developer, Lead</span></h3><p>Led the iOS squad from estimate to App Store release. Brought SwiftUI into the app.</p></div></li>
+            <li class="job"><time>Feb – Jul 2022</time><div><h3>Optus <span>Senior iOS Developer</span></h3><p>Rewards interface drawn in Core Graphics; split the app into modules.</p></div></li>
+            <li class="job"><time>Jun 2021 – Feb 2022</time><div><h3>Coles Express <span>Senior iOS Developer</span></h3><p>A fuel payment app from the first commit to its App Store launch.</p></div></li>
+            <li class="job"><time>Jun 2020 – Jun 2021</time><div><h3>AGL <span>iOS Developer</span></h3><p>Battery usage charts and the app's first SwiftUI widgets.</p></div></li>
+            <li class="job"><time>Nov 2018 – May 2020</time><div><h3>Foil Music <span>iOS Developer</span></h3><p>Real-time audio and MIDI for a music-learning app, with a team in four countries.</p></div></li>
+          </ul>
+        </div>
+      </section>
 
-        <section id="apps">
-            <div class="container">
-                <h2>My Apps</h2>
-                <div class="apps-grid">
-                    <div class="app-card">
-                        <div class="app-icon">🧮</div>
-                        <h3>Math Practice</h3>
-                        <p>Educational math app used in schools worldwide. Peaked at 8,000-12,000 weekly downloads with engaging animations and achievement certificates.</p>
-                        <a href="https://apps.apple.com/us/app/math-practice/id1456677395" target="_blank" class="btn btn-primary">View on App Store</a>
-                    </div>
-                    <div class="app-card">
-                        <div class="app-icon">🎙️</div>
-                        <h3>Record Me</h3>
-                        <p>Audio recording and transcription app supporting 80+ languages. Features Speech Recognition API with dark/light mode support.</p>
-                        <a href="https://apps.apple.com/us/app/record-me-with-transcription/id1479495628" target="_blank" class="btn btn-primary">View on App Store</a>
-                    </div>
-                    <div class="app-card">
-                        <div class="app-icon">🏏</div>
-                        <h3>Ashes Alert</h3>
-                        <p>Stay updated with the latest Ashes cricket series scores and notifications.</p>
-                        <a href="https://apps.apple.com/au/app/ashes-alert/id6450917821" target="_blank" class="btn btn-primary">View on App Store</a>
-                    </div>
-                </div>
-            </div>
-        </section>
+      <section class="block" id="studies">
+        <h2>Case studies</h2>
+        <div>
+          <ul class="rows">
+            <li><div class="study">
+              <img src="assets/shlokdeep.png" alt="" width="256" height="256" loading="lazy">
+              <div><h3>ShlokDeep: scripture you cannot afford to misquote</h3><p>700 verses in three languages, with commentary drafted by AI. Every text had to match its public-domain source exactly.</p></div>
+              <div class="proof"><b>6,300</b><span>content blocks reviewed, none flagged</span></div>
+            </div></li>
+            <li><div class="study">
+              <img src="assets/record-me.png" alt="" width="256" height="256" loading="lazy">
+              <div><h3>Record Me: rebuilding a 2019 app without losing a note</h3><p>A Core Data app from 2019 moved to SwiftUI and SwiftData. Every recording and transcript had to survive the move.</p></div>
+              <div class="proof"><b>157</b><span>tests, version 2.0 live</span></div>
+            </div></li>
+            <li><div class="study">
+              <img src="assets/math-practice.png" alt="" width="256" height="256" loading="lazy">
+              <div><h3>Math Practice: UIKit to SwiftUI in three weeks</h3><p>First an exact SwiftUI copy of the UIKit app, shipped as 1.4. Then the redesign, 2.0 to 2.2.</p></div>
+              <div class="proof"><b>412</b><span>commits in 19 days, 226 tests</span></div>
+            </div></li>
+          </ul>
+        </div>
+      </section>
 
-        <section id="contact">
-            <div class="container">
-                <div class="contact">
-                    <h2>Let's Connect</h2>
-                    <p>I'm always interested in discussing iOS development, new opportunities, or just having a chat about tech.</p>
-                    <div class="contact-links">
-                        <a href="mailto:priyans05@gmail.com" class="btn btn-primary">Email Me</a>
-                        <a href="https://au.linkedin.com/in/priyans-brahmbhatt-683114129" target="_blank" class="btn btn-secondary">LinkedIn</a>
-                        <a href="https://medium.com/@priyans05" target="_blank" class="btn btn-secondary">Medium Blog</a>
-                        <a href="tel:+61410210204" class="btn btn-secondary">Call</a>
-                    </div>
-                </div>
-            </div>
-        </section>
+      <section class="block" id="agents">
+        <h2>How I build with AI agents</h2>
+        <div>
+          <p class="say">I direct coding agents to build my own apps. Every change goes through the same four steps before I accept it.</p>
+          <ol class="steps">
+            <li><h3>Agents write</h3><p>A lead model plans and briefs. Cheaper models write the code.</p></li>
+            <li><h3>A script checks the rules</h3><p>34 decision records across three apps end in must and never rules. A script runs them before every commit.</p></li>
+            <li><h3>Another model family reviews</h3><p>Data, purchases, concurrency and security go to a model from a different lab than the writer.</p></li>
+            <li><h3>I see it on a device</h3><p>No screen is done until it has run on a simulator or a phone, with screenshots in the pull request.</p></li>
+          </ol>
+          <div class="lesson">
+            <p>Two code reviews and 60 passing tests missed a data-loss bug. A journey test on the simulator caught it.</p>
+            <small>Why step four is not optional.</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="writing">
+        <h2>Writing and talks</h2>
+        <div>
+          <ul class="rows">
+            <li class="post"><time datetime="2026-01">Jan 2026</time><a href="https://medium.com/@priyans05/progressive-disclosure-in-swift-a-deep-dive-1f795f4f5676" rel="noopener">Progressive Disclosure in Swift: A Deep Dive</a></li>
+            <li class="post"><time datetime="2024-06">Jun 2024</time><a href="https://medium.com/@priyans05/demystifying-structured-concurrency-in-swift-mainactor-and-child-tasks-explored-fb0970068d0e" rel="noopener">Demystifying Structured Concurrency in Swift: MainActor and Child Tasks Explored</a></li>
+            <li class="post"><time datetime="2024-05">May 2024</time><a href="https://medium.com/@priyans05/building-custom-swiftui-components-a-deep-dive-70112082c5a7" rel="noopener">Building Custom SwiftUI Components: A Deep Dive</a></li>
+            <li class="post"><time datetime="2024-05">May 2024</time><a href="https://medium.com/@priyans05/advanced-error-handling-in-swift-beyond-try-catch-8ef4934143fd" rel="noopener">Advanced Error Handling in Swift: Beyond Try-Catch</a></li>
+            <li class="post"><time datetime="2019-07">Jul 2019</time><div>How I Became an iOS Developer<span>Talk at CocoaHeads Melbourne</span></div></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="contact" aria-label="Contact">
+        <a class="mail" href="mailto:priyans05@gmail.com">priyans05@gmail.com</a>
+        <p>Also on <a href="https://au.linkedin.com/in/priyans-brahmbhatt-683114129" rel="noopener">LinkedIn</a> and <a href="https://medium.com/@priyans05" rel="noopener">Medium</a>.</p>
+      </section>
     </main>
 
-    <footer>
-        <div class="container">
-            <p>&copy; 2025 Priyans Brahmbhatt. Melbourne, Australia.</p>
-        </div>
-    </footer>
+    <footer>© 2026 Priyans Brahmbhatt. Melbourne, Australia. <a href="privacy.html">Privacy</a></footer>
+  </div>
+</div>
 </body>
 </html>
