@@ -115,9 +115,16 @@ select:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 6px 14px;
-  min-height: 46px;
+  min-height: 48px;
   padding-top: 8px;
   padding-bottom: 8px;
+}
+
+.header-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .brand {
@@ -138,6 +145,12 @@ select:focus-visible {
   display: block;
 }
 
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
 .top-nav {
   display: flex;
   align-items: center;
@@ -145,13 +158,50 @@ select:focus-visible {
   gap: 6px 14px;
 }
 
-@media (max-width: 520px) {
+.header-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.header-cta:hover {
+  opacity: 0.92;
+}
+
+.header-cta-mobile {
+  display: none;
+}
+
+@media (max-width: 600px) {
   .site-header .wrap {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 5px;
+    align-items: stretch;
+    gap: 6px;
     padding-top: 8px;
     padding-bottom: 7px;
+  }
+  .header-brand-row {
+    width: 100%;
+  }
+  .header-cta-desktop {
+    display: none;
+  }
+  .header-cta-mobile {
+    display: inline-flex;
+  }
+  .header-right {
+    width: 100%;
   }
   .top-nav {
     width: 100%;
@@ -842,7 +892,6 @@ h3 {
 .cta-shot {
   justify-self: center;
   width: 184px;
-  height: 210px;
   border-radius: 18px;
   overflow: hidden;
   border: 1px solid var(--rule);
@@ -857,10 +906,8 @@ h3 {
 
 .cta-shot img {
   width: 100%;
-  height: 100%;
+  height: auto;
   display: block;
-  object-fit: cover;
-  object-position: center 48%;
 }
 
 .quiet-cta-line {
@@ -949,6 +996,159 @@ h3 {
 
 .nowrap {
   white-space: nowrap;
+}
+
+/* Guides */
+.guide-wrap {
+  max-width: 840px;
+}
+
+.guide-shell {
+  max-width: 100%;
+}
+
+.guide-breadcrumb {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.guide-breadcrumb a {
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.guide-breadcrumb a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.guide-intro {
+  margin: 0 0 22px;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  max-width: 44em;
+}
+
+.guide-article {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 24px;
+  padding: 24px;
+}
+
+@media (min-width: 700px) {
+  .guide-article {
+    padding: 32px 36px;
+  }
+}
+
+.guide-article h2 {
+  margin: 28px 0 10px;
+  font-size: 22px;
+}
+
+.guide-article h2:first-child {
+  margin-top: 0;
+}
+
+.guide-article p {
+  margin: 0 0 14px;
+  color: var(--ink);
+}
+
+.guide-article ul,
+.guide-article ol {
+  margin: 0 0 16px;
+  padding-left: 22px;
+}
+
+.guide-article li {
+  margin-bottom: 8px;
+}
+
+.guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0 20px;
+  font-size: 15px;
+}
+
+.guide-table th,
+.guide-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+
+.guide-table th {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+}
+
+.guide-try-box {
+  margin: 22px 0 0;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: var(--tile);
+  border: 1.5px solid var(--tile-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+}
+
+.guide-try-box p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.guides-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+@media (min-width: 720px) {
+  .guides-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.guide-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 20px 22px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.guide-card:hover {
+  border-color: var(--tile-border);
+  background: var(--tile);
+}
+
+.guide-card p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.guide-card-link {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
 }
 
 .site-footer {

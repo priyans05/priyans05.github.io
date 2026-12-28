@@ -377,8 +377,8 @@ const TABLES = [
         a: "12 × 7 = 84, 12 × 8 = 96, 12 × 9 = 108 and 12 × 12 = 144. Splitting 12 into 10 + 2 (e.g. 90 + 18 = 108) makes every one of them reliable."
       },
       {
-        q: "Is the 12 times table included in the Year 4 Multiplication Tables Check?",
-        a: "Yes. Both the UK Year 4 MTC and Australian primary curricula include tables up to 12 × 12, with extra weight on 6×, 7×, 8×, 9× and 12×."
+        q: "Is the 12 times table tested in Year 4?",
+        a: "England's Year 4 Multiplication Tables Check assesses up to 12 × 12 (with extra weight on 6×, 7×, 8×, 9× and 12×), while the Australian Curriculum v9 expects fluency to 10 × 10 in Year 4 and extends mental strategies to larger numbers like 12×."
       }
     ]
   }
@@ -398,17 +398,23 @@ function headerHTML(activeNav) {
     { href: "/times-tables/", label: "Practice", id: "hub" },
     { href: "/times-tables/worksheets/", label: "Worksheets", id: "worksheets" },
     { href: "/times-tables/speed-test/", label: "Speed Check", id: "speed" },
-    { href: "/math-practice/", label: "Support", id: "support" }
+    { href: "/times-tables/guides/", label: "Guides", id: "guides" }
   ];
   return `<header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/times-tables/">
-      <img src="/assets/math-practice.png" alt="" width="24" height="24">
-      <span>Math Practice</span>
-    </a>
-    <nav class="top-nav" aria-label="Times tables navigation">
-      ${nav.map((item) => `<a href="${item.href}"${activeNav === item.id ? ' aria-current="page"' : ""}>${item.label}</a>`).join("")}
-    </nav>
+    <div class="header-brand-row">
+      <a class="brand" href="/times-tables/">
+        <img src="/assets/math-practice.png" alt="" width="24" height="24">
+        <span>Math Practice</span>
+      </a>
+      <a class="header-cta header-cta-mobile" href="${APP_STORE_URL}" rel="noopener">Get iOS App</a>
+    </div>
+    <div class="header-right">
+      <nav class="top-nav" aria-label="Times tables navigation">
+        ${nav.map((item) => `<a href="${item.href}"${activeNav === item.id ? ' aria-current="page"' : ""}>${item.label}</a>`).join("")}
+      </nav>
+      <a class="header-cta header-cta-desktop" href="${APP_STORE_URL}" rel="noopener">Get iOS App</a>
+    </div>
   </div>
 </header>`;
 }
@@ -421,6 +427,7 @@ function footerHTML() {
       <a href="/times-tables/">Practice</a>
       <a href="/times-tables/worksheets/">Worksheets</a>
       <a href="/times-tables/speed-test/">Speed Check</a>
+      <a href="/times-tables/guides/">Guides</a>
       <a href="/math-practice/">Support</a>
       <a href="/math-practice/privacy.html">Privacy</a>
       <a href="/">priyans.com</a>
@@ -443,11 +450,11 @@ function ctaBandHTML() {
     <p class="cta-lead">Practise offline, with handwriting. No ads, no accounts.</p>
     <div class="cta-actions">
       <a class="appstore-badge" href="${APP_STORE_URL}" rel="noopener">${appStoreBadgeSVG()}</a>
-      <p class="cta-price">Free to play · One-time Family Pack US$3.99</p>
+      <p class="cta-price">Free on iPhone &amp; iPad · No ads, no subscriptions</p>
     </div>
   </div>
   <div class="cta-shot">
-    <img src="/assets/math-practice-write.png" alt="Handwriting answer 48 for 6 times 8 in the Math Practice iOS app" width="443" height="960" loading="lazy">
+    <img src="/assets/math-practice-write.png" alt="Handwriting answer 48 for 6 times 8 in the Math Practice iOS app" width="540" height="565" loading="lazy">
   </div>
 </section>`;
 }
@@ -480,7 +487,7 @@ function quizCardHTML(tableValue, mode) {
 </section>`;
 }
 
-function pageShell({ title, description, canonical, activeNav, jsonLd, body }) {
+function pageShell({ title, description, canonical, activeNav, jsonLd, body, wrapClass = "" }) {
   const ldScripts = (Array.isArray(jsonLd) ? jsonLd : [jsonLd])
     .filter(Boolean)
     .map((obj) => `<script type="application/ld+json">${JSON.stringify(obj)}</script>`)
@@ -509,7 +516,7 @@ ${ldScripts}
 <body>
 <a class="skip" href="#main">Skip to practice</a>
 ${headerHTML(activeNav)}
-<main id="main" class="wrap">
+<main id="main" class="wrap${wrapClass ? " " + wrapClass : ""}">
 ${body}
 </main>
 ${footerHTML()}
@@ -584,6 +591,19 @@ ${ctaBandHTML()}
       <h3>Private by design</h3>
       <p>No sign-in, no ads, no cookies and no third-party trackers. Everything runs right in your browser.</p>
     </div>
+  </div>
+</section>
+
+<section class="content-section" aria-label="Guides for parents and teachers">
+  <h2>Guides for parents &amp; teachers</h2>
+  <div class="guides-grid">
+    ${GUIDES.map((g) => `<a class="guide-card" href="/times-tables/guides/${g.slug}/">
+      <div>
+        <h3>${g.cardTitle}</h3>
+        <p>${g.cardSummary}</p>
+      </div>
+      <span class="guide-card-link">Read guide &rarr;</span>
+    </a>`).join("")}
   </div>
 </section>`;
 
@@ -783,9 +803,9 @@ function buildWorksheets() {
   </div>
 
   <div class="ws-preview-wrap" data-ws-preview aria-live="polite"></div>
-
-  <p class="quiet-cta-line">For grown-ups: Generate worksheets and practise offline with handwriting in <a href="${APP_STORE_URL}" rel="noopener">Math Practice for iPhone and iPad</a> — no ads, no accounts, one-time Family Pack US$3.99.</p>
 </section>
+
+${ctaBandHTML()}
 
 <section class="content-section" aria-label="Printing tips">
   <h2>Clean printouts for A4 and Letter paper</h2>
@@ -926,6 +946,336 @@ ${ctaBandHTML()}`;
   );
 }
 
+const GUIDES = [
+  {
+    slug: "best-order-to-learn-times-tables",
+    title: "Best Order to Learn Times Tables (And Why Not 2 to 12)",
+    meta: "Learn the best order to teach times tables to ages 6–10: start with 2×, 5× and 10×, build 4× and 8× by doubling, and leave 7× and 12× until only a few facts remain.",
+    h1: "Best order to learn times tables",
+    cardTitle: "Best order to learn times tables",
+    cardSummary: "Why going 2× to 12× in order makes multiplication harder than it needs to be, and the sequence that cuts new facts in half.",
+    intro: "Teaching times tables in strict numerical order (2, 3, 4, 5, 6, 7…) puts the hardest prime tables right in the middle before children have anchor facts to build from. A pattern-based order cuts the workload dramatically.",
+    tryLabel: "Ready to start with the easiest anchor tables?",
+    tryHref: "/times-tables/worksheets/?table=2",
+    tryButton: "Print starter worksheet",
+    sectionsHTML: `
+<h2>Stage 1: Anchor tables (2×, 5×, 10×)</h2>
+<p>Start with the three tables children can verify immediately from everyday life: doubles (<a href="/times-tables/2-times-table/">2 times table</a>), clock minutes (<a href="/times-tables/5-times-table/">5 times table</a>) and place value (<a href="/times-tables/10-times-table/">10 times table</a>). These three become the stepping stones for every harder table later.</p>
+
+<h2>Stage 2: Doubling tables (4× and 8×)</h2>
+<p>Once 2× is automatic, the <a href="/times-tables/4-times-table/">4 times table</a> is just doubling twice, and the <a href="/times-tables/8-times-table/">8 times table</a> is doubling three times. Children do not need to start from scratch — they build directly on doubles they already trust.</p>
+
+<h2>Stage 3: Pattern tables (3×, 6×, 9× and 11×)</h2>
+<ul>
+  <li><strong><a href="/times-tables/3-times-table/">3 times table</a>:</strong> double plus one more group (<span class="nowrap">3 &times; 7 = 14 + 7 = 21</span>).</li>
+  <li><strong><a href="/times-tables/6-times-table/">6 times table</a>:</strong> multiply by 5 and add one more group, or double 3×.</li>
+  <li><strong><a href="/times-tables/9-times-table/">9 times table</a>:</strong> multiply by 10 and subtract one group (<span class="nowrap">9 &times; 8 = 80 &minus; 8 = 72</span>).</li>
+  <li><strong><a href="/times-tables/11-times-table/">11 times table</a>:</strong> twin digits up to <span class="nowrap">11 &times; 9 = 99</span>, then &times;10 plus one more group (<span class="nowrap">11 &times; 12 = 120 + 12 = 132</span>).</li>
+</ul>
+
+<h2>Stage 4: The final stretch (7× and 12×)</h2>
+<p>Because Stage 2 already taught 8× (so <span class="nowrap">7 &times; 8 = 8 &times; 7 = 56</span> is already known), reaching the <a href="/times-tables/7-times-table/">7 times table</a> last leaves only <strong>two</strong> brand-new facts: <span class="nowrap">7 &times; 7 = 49</span> and <span class="nowrap">7 &times; 12 = 84</span>. Finish with the <a href="/times-tables/12-times-table/">12 times table</a> by splitting 12 into <span class="nowrap">10 + 2</span>.</p>
+
+<table class="guide-table">
+  <thead><tr><th>Stage</th><th>Tables</th><th>Core strategy</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>2×, 5×, 10×</td><td>Doubles, clock fives, place value</td></tr>
+    <tr><td>2</td><td>4×, 8×</td><td>Double twice (4×), double three times (8×)</td></tr>
+    <tr><td>3</td><td>3×, 6×, 9×, 11×</td><td>Adjust from ×2, ×5 and ×10 anchors</td></tr>
+    <tr><td>4</td><td>7×, 12×</td><td>Split 7 into 5+2; split 12 into 10+2</td></tr>
+  </tbody>
+</table>`,
+    faqs: [
+      { q: "Should children learn 12× or stop at 10×?", a: "The Australian Curriculum v9 expects fluency to 10 × 10 in Year 4 and extends mental strategies to larger numbers, while England's Year 4 Multiplication Tables Check assesses up to 12 × 12. Once 10× and 2× are solid, 12× only takes a few days." },
+      { q: "How long should we stay on one table before moving on?", a: "Move on once your child answers that table accurately without finger-counting, even if they still pause for 3–4 seconds. Mixed daily review builds speed over time." }
+    ]
+  },
+  {
+    slug: "year-4-multiplication-tables-check-guide",
+    title: "Year 4 Multiplication Tables Check (MTC): Parent Guide & Free Practice",
+    meta: "Understand the Year 4 Multiplication Tables Check (25 questions, 6 seconds each, weighted to 6×–12×) and help your child prepare calmly with free online practice.",
+    h1: "Year 4 Multiplication Tables Check (MTC) guide",
+    cardTitle: "Year 4 MTC parent guide",
+    cardSummary: "What the 25-question, 6-second Multiplication Tables Check actually tests, and how to prepare calmly without timer stress.",
+    intro: "England's statutory Year 4 Multiplication Tables Check tests whether 8- and 9-year-olds can recall times tables up to 12 × 12 fluently (and it is also a useful fluency benchmark for Australian and US primary students). Knowing how the check works makes home practice far calmer.",
+    tryLabel: "Try a calm 25-question check (with optional 6-second timer):",
+    tryHref: "/times-tables/speed-test/",
+    tryButton: "Open Speed Check",
+    sectionsHTML: `
+<h2>How the check is structured</h2>
+<ul>
+  <li><strong>25 questions total</strong> covering <span class="nowrap">2 &times; 2</span> through <span class="nowrap">12 &times; 12</span> (no 1× facts).</li>
+  <li><strong>6 seconds per question</strong> with a short pause between items — about 5 minutes from start to finish.</li>
+  <li><strong>Weighted toward harder tables:</strong> the <a href="/times-tables/6-times-table/">6×</a>, <a href="/times-tables/7-times-table/">7×</a>, <a href="/times-tables/8-times-table/">8×</a>, <a href="/times-tables/9-times-table/">9×</a> and <a href="/times-tables/12-times-table/">12×</a> tables appear more frequently than 2×, 5× or 10×.</li>
+  <li><strong>Typed on a number pad:</strong> children enter digits with a keyboard or on-screen keypad rather than multiple choice.</li>
+</ul>
+
+<h2>How to prepare without creating timer anxiety</h2>
+<ol>
+  <li><strong>Build accuracy untimed first:</strong> use our <a href="/times-tables/">untimed practice</a> with the visual &ldquo;Show me&rdquo; dot breakdown until your child understands missed facts.</li>
+  <li><strong>Switch to keypad input early:</strong> use &ldquo;Type it&rdquo; mode so typing two-digit answers feels natural before adding a clock.</li>
+  <li><strong>Introduce the 6-second timer gently:</strong> run one 25-question <a href="/times-tables/speed-test/">Speed Check</a> a few times a week, then practise only the 2 or 3 tricky facts listed in the end-of-round recap.</li>
+</ol>
+
+<h2>What score matters?</h2>
+<p>There is no pass or fail grade on the check — schools use the score to spot which facts need extra support before Year 5 fractions and long division. Steady recall under 6 seconds on the tricky facts is the real goal.</p>`,
+    faqs: [
+      { q: "Does the timer start before my child is ready in your Speed Check?", a: "No. On Question 1, the 6-second timer waits until your child types or taps their first digit, and you can toggle Timer: Off any time." },
+      { q: "Which tables appear most often in the Year 4 check?", a: "6×, 7×, 8×, 9× and 12× carry the highest weight, because those facts are used most in upper-primary fractions and division." }
+    ]
+  },
+  {
+    slug: "how-to-teach-7-times-table",
+    title: "How to Teach the 7 Times Table (Without Endless Drilling)",
+    meta: "Make the hardest times table simple: use the 5 + 2 dot-array split, focus on the 3 genuinely new facts (7×7, 7×8, 7×12), and follow a calm 5-day home plan.",
+    h1: "How to teach the 7 times table",
+    cardTitle: "How to teach the 7 times table",
+    cardSummary: "Why 7× feels so hard, how the 5 + 2 split unlocks every fact, and a simple 5-day plan for home.",
+    intro: "Almost every child hits a wall on the 7 times table. Unlike 2×, 5× or 10×, 7 has no easy ending-digit shortcut — which is why breaking it into familiar pieces works far better than chanting.",
+    tryLabel: "Practise the 7 times table with visual 5 + 2 dot arrays:",
+    tryHref: "/times-tables/7-times-table/",
+    tryButton: "Practise 7× now",
+    sectionsHTML: `
+<h2>Start by showing how little is actually new</h2>
+<p>Write out <span class="nowrap">7 &times; 1</span> to <span class="nowrap">7 &times; 12</span> and cross off every fact your child already knows in reverse from <span class="nowrap">2&times;&ndash;6&times;</span> and <span class="nowrap">9&times;&ndash;11&times;</span>. Only <strong>three</strong> facts are left:</p>
+<ul>
+  <li><span class="nowrap"><strong>7 &times; 7 = 49</strong></span> (the square fact)</li>
+  <li><span class="nowrap"><strong>7 &times; 8 = 56</strong></span> (5, 6, 7, 8 in order: <span class="nowrap">56 = 7 &times; 8</span>)</li>
+  <li><span class="nowrap"><strong>7 &times; 12 = 84</strong></span> (<span class="nowrap">70 + 14 = 84</span>)</li>
+</ul>
+
+<h2>Teach the 5 + 2 split</h2>
+<p>Whenever a child freezes on a 7× fact, split 7 rows into 5 rows plus 2 rows. For <span class="nowrap">7 &times; 8</span>: five 8s is 40, two 8s is 16, and <span class="nowrap">40 + 16 = 56</span>. Seeing those two groups as dots turns memorisation into understanding.</p>
+
+<h2>A calm 5-day plan (5 minutes a day)</h2>
+<ol>
+  <li><strong>Day 1:</strong> Print a <a href="/times-tables/worksheets/?table=7">7× worksheet</a>, circle the facts they already know in reverse, and build the rest with the 5 + 2 split.</li>
+  <li><strong>Day 2:</strong> Drill just <span class="nowrap">7 &times; 7 = 49</span>, <span class="nowrap">7 &times; 8 = 56</span> and <span class="nowrap">7 &times; 12 = 84</span> on the <a href="/times-tables/7-times-table/">7 times table page</a>.</li>
+  <li><strong>Day 3:</strong> Switch to &ldquo;Type it&rdquo; mode so answers come from memory instead of recognising a tile.</li>
+  <li><strong>Day 4:</strong> Mix 7× with 6× and 8× on a 20-question <a href="/times-tables/worksheets/">printable sheet</a>.</li>
+  <li><strong>Day 5:</strong> Finish with one untimed <a href="/times-tables/speed-test/">Speed Check</a> and celebrate accuracy first.</li>
+</ol>`,
+    faqs: [
+      { q: "Why does 7 × 8 = 56 trip up so many children?", a: "Neither 7 nor 8 has a simple skip-counting rhythm, and 54 (6×9) and 56 sit right next to each other. The sequence 5-6-7-8 (56 = 7 × 8) separates them permanently." },
+      { q: "Should my child use a 7× chart while practising?", a: "Yes on Day 1 to build confidence, then hide the chart and rely on the 5 + 2 split when stuck." }
+    ]
+  },
+  {
+    slug: "hardest-times-tables-facts",
+    title: "The 10 Hardest Times Tables Facts (And How to Make Them Stick)",
+    meta: "Focus practice where it counts: the 10 most commonly missed multiplication facts (7×8, 6×8, 6×7, 7×7, 8×9, 7×9, 7×12, 8×12, 9×12, 12×12) with a reliable trick for each.",
+    h1: "The 10 hardest times tables facts",
+    cardTitle: "The 10 hardest facts",
+    cardSummary: "A focused cheat-sheet for the ten facts children miss most (7×8, 6×7, 8×12, 12×12…) with one concrete hook for each.",
+    intro: "Children rarely miss 2 × 4 or 10 × 6. Almost all mistakes cluster around ten stubborn facts in the upper corner of the multiplication grid. Targeting these ten directly saves hours of repetitive drilling.",
+    tryLabel: "Print a worksheet targeting only the tricky tables (7×, 8×, 9×, 12×):",
+    tryHref: "/times-tables/worksheets/",
+    tryButton: "Build tricky-facts sheet",
+    sectionsHTML: `
+<h2>The 10 facts worth mastering first</h2>
+<table class="guide-table">
+  <thead><tr><th>Fact</th><th>Reliable mental hook</th><th>Practise table</th></tr></thead>
+  <tbody>
+    <tr><td><strong class="nowrap">7 &times; 8 = 56</strong></td><td>5, 6, 7, 8 in order (<span class="nowrap">56 = 7 &times; 8</span>), or <span class="nowrap">40 + 16</span></td><td><a href="/times-tables/7-times-table/">7×</a></td></tr>
+    <tr><td><strong class="nowrap">6 &times; 8 = 48</strong></td><td>Even-number match (ends in 8, tens is half: 4)</td><td><a href="/times-tables/6-times-table/">6×</a></td></tr>
+    <tr><td><strong class="nowrap">6 &times; 7 = 42</strong></td><td>Start from <span class="nowrap">5 &times; 7 = 35</span>, add one more 7 = 42</td><td><a href="/times-tables/6-times-table/">6×</a></td></tr>
+    <tr><td><strong class="nowrap">7 &times; 7 = 49</strong></td><td>One less than 50 (<span class="nowrap">5 &times; 7 + 2 &times; 7 = 35 + 14</span>)</td><td><a href="/times-tables/7-times-table/">7×</a></td></tr>
+    <tr><td><strong class="nowrap">8 &times; 9 = 72</strong></td><td><span class="nowrap">80 &minus; 8 = 72</span> (and digits <span class="nowrap">7 + 2 = 9</span>)</td><td><a href="/times-tables/9-times-table/">9×</a></td></tr>
+    <tr><td><strong class="nowrap">7 &times; 9 = 63</strong></td><td><span class="nowrap">70 &minus; 7 = 63</span> (mirror of <span class="nowrap">4 &times; 9 = 36</span>)</td><td><a href="/times-tables/9-times-table/">9×</a></td></tr>
+    <tr><td><strong class="nowrap">7 &times; 12 = 84</strong></td><td>Split 12 into 10 + 2: <span class="nowrap">70 + 14 = 84</span></td><td><a href="/times-tables/12-times-table/">12×</a></td></tr>
+    <tr><td><strong class="nowrap">8 &times; 12 = 96</strong></td><td>Split 12 into 10 + 2: <span class="nowrap">80 + 16 = 96</span></td><td><a href="/times-tables/12-times-table/">12×</a></td></tr>
+    <tr><td><strong class="nowrap">9 &times; 12 = 108</strong></td><td><span class="nowrap">120 &minus; 12 = 108</span> (digits <span class="nowrap">1 + 0 + 8 = 9</span>)</td><td><a href="/times-tables/12-times-table/">12×</a></td></tr>
+    <tr><td><strong class="nowrap">12 &times; 12 = 144</strong></td><td><span class="nowrap">120 + 24 = 144</span> (one gross, 12 dozen)</td><td><a href="/times-tables/12-times-table/">12×</a></td></tr>
+  </tbody>
+</table>
+
+<h2>Why drilling only missed facts works</h2>
+<p>Mixing easy facts like <span class="nowrap">2 &times; 5</span> with one or two tricky facts keeps confidence high while still giving the brain spaced retrieval on the facts that actually need work. Our <a href="/times-tables/">online practice</a> automatically brings back any missed question a few turns later.</p>`,
+    faqs: [
+      { q: "Why do children confuse 6 × 9 = 54 and 7 × 8 = 56?", a: "Both answers sit in the fifties and sound similar when spoken quickly. Anchoring 54 on the 9× digit-sum rule (5 + 4 = 9) and 56 on 5-6-7-8 eliminates the mix-up." },
+      { q: "How many tricky facts should we practise at once?", a: "Pick just two or three for a week. Trying to cram all ten in one sitting makes answers blur together." }
+    ]
+  },
+  {
+    slug: "times-tables-by-age-and-year",
+    title: "Which Times Tables Should My Child Know? (Ages 6 to 10 Guide)",
+    meta: "See which times tables children typically learn by age and school year across Australia (Curriculum v9), England (Year 4 MTC) and the US — plus free practice links.",
+    h1: "Which times tables by age & school year",
+    cardTitle: "Times tables by age (6–10)",
+    cardSummary: "A clear year-by-year guide for Australia, England and the US so you know what to practise next without guessing.",
+    intro: "Curricula set slightly different ceilings — the Australian Curriculum v9 expects fluency up to 10 × 10 by Year 4, while England's Year 4 Multiplication Tables Check tests up to 12 × 12. Here is how they line up from ages 6 to 10.",
+    tryLabel: "Jump straight into practice for your child's current stage:",
+    tryHref: "/times-tables/",
+    tryButton: "Start mixed practice",
+    sectionsHTML: `
+<h2>Typical progression by age and year</h2>
+<table class="guide-table">
+  <thead><tr><th>Age</th><th>School year</th><th>Expected tables</th><th>Next step</th></tr></thead>
+  <tbody>
+    <tr><td>6–7</td><td>Year 2 / Grade 2</td><td>Skip-counting and early <a href="/times-tables/2-times-table/">2×</a>, <a href="/times-tables/5-times-table/">5×</a>, <a href="/times-tables/10-times-table/">10×</a></td><td>Practise doubles and equal groups</td></tr>
+    <tr><td>7–8</td><td>Year 3 / Grade 3</td><td>Fluent on 2×, 5×, 10×; add <a href="/times-tables/3-times-table/">3×</a>, <a href="/times-tables/4-times-table/">4×</a> and <a href="/times-tables/8-times-table/">8×</a> (US Grade 3 extends to <span class="nowrap">10 &times; 10</span>)</td><td>Use doubling (2× → 4× → 8×)</td></tr>
+    <tr><td>8–9</td><td>Year 4 / Grade 4</td><td><strong>Australia (v9):</strong> fluent to <span class="nowrap">10 &times; 10</span> + mental strategies for larger numbers. <strong>England (MTC):</strong> fluent to <span class="nowrap">12 &times; 12</span> (<a href="/times-tables/6-times-table/">6×</a>, <a href="/times-tables/7-times-table/">7×</a>, <a href="/times-tables/9-times-table/">9×</a>, <a href="/times-tables/11-times-table/">11×</a>, <a href="/times-tables/12-times-table/">12×</a>)</td><td>Build steady recall with <a href="/times-tables/speed-test/">Speed Check</a></td></tr>
+    <tr><td>9–10</td><td>Year 5 / Grade 5</td><td>Automatic recall for fractions, area and long division</td><td>5-minute weekly refresh on tricky facts</td></tr>
+  </tbody>
+</table>
+
+<h2>If your child feels behind</h2>
+<p>Fluency can be rebuilt surprisingly quickly once you stop practising all 11 tables at once. Pick one anchor table your child almost knows, spend five calm minutes a day on it with <a href="/times-tables/worksheets/">short 20-question sheets</a>, and only add the next table when that one feels easy.</p>`,
+    faqs: [
+      { q: "Is it normal for an 8-year-old to still count on their fingers?", a: "Yes, especially on 6×, 7× and 8×. Visual grouping (splitting 7 × 8 into 5 × 8 and 2 × 8) helps bridge the gap from counting to instant recall." },
+      { q: "Should we practise division alongside multiplication?", a: "Once a multiplication table feels steady, asking 'what times 7 makes 56?' reinforces both facts together." }
+    ]
+  },
+  {
+    slug: "daily-5-minute-times-tables-routine",
+    title: "A Calm 5-Minute Daily Times Tables Routine for Home",
+    meta: "Short, calm 5-minute sessions beat 30-minute cramming. Follow this simple home routine combining visual practice, printable worksheets and zero timer panic.",
+    h1: "A calm 5-minute daily times tables routine",
+    cardTitle: "5-minute daily home routine",
+    cardSummary: "Why five calm minutes after breakfast or before dinner beats weekend cramming — and exactly how to structure those five minutes.",
+    intro: "Thirty-minute Sunday math sessions usually end in tears and almost no memory gain. Memory researchers consistently find that five calm minutes most days beats long, infrequent drills.",
+    tryLabel: "Run today's 5-minute session right in the browser:",
+    tryHref: "/times-tables/",
+    tryButton: "Start 5-minute practice",
+    sectionsHTML: `
+<h2>The 5-minute structure</h2>
+<ol>
+  <li><strong>Minute 1 — Warm up on an easy table:</strong> start with 5 quick questions from <a href="/times-tables/2-times-table/">2×</a>, <a href="/times-tables/5-times-table/">5×</a> or <a href="/times-tables/10-times-table/">10×</a> so the session begins with success.</li>
+  <li><strong>Minutes 2–4 — Focus on one target table:</strong> do 10–15 questions on one table (for example the <a href="/times-tables/7-times-table/">7 times table</a>). Whenever a question is missed, pause and look at the &ldquo;Show me&rdquo; dot array together rather than rushing on.</li>
+  <li><strong>Minute 5 — End on a win:</strong> revisit one fact they missed two minutes earlier so their brain finishes with the right answer fresh.</li>
+</ol>
+
+<h2>Three small habits that make a big difference</h2>
+<ul>
+  <li><strong>Stop while it still feels easy:</strong> ending on minute 5 keeps tomorrow's session battle-free.</li>
+  <li><strong>Mix screen and paper:</strong> once or twice a week, print a fresh <a href="/times-tables/worksheets/">20-question worksheet</a> — writing answers by hand builds recall differently from tapping multiple choice.</li>
+  <li><strong>Keep timers optional until accuracy is solid:</strong> speed follows accuracy. Turn on the 6-second clock in <a href="/times-tables/speed-test/">Speed Check</a> only after your child knows the facts untimed.</li>
+</ul>`,
+    faqs: [
+      { q: "What time of day works best for times tables practice?", a: "Before school or right after an afternoon snack works much better than right before bed when children are tired." },
+      { q: "How can my child practise handwriting answers without printing every day?", a: "The Math Practice iOS app for iPhone and iPad lets children write answers with a finger or Apple Pencil offline, with no ads or accounts." }
+    ]
+  }
+];
+
+function buildGuides() {
+  // Index page: /times-tables/guides/
+  const indexBody = `<div class="page-top">
+  <h1>Times tables guides for parents &amp; teachers</h1>
+</div>
+<p class="guide-intro">Practical, no-fluff guides on teaching times tables calmly to ages 6 to 10 — paired directly with our free online practice, speed check and printable worksheets.</p>
+
+<div class="guides-grid">
+  ${GUIDES.map((g) => `<a class="guide-card" href="/times-tables/guides/${g.slug}/">
+    <div>
+      <h2>${g.cardTitle}</h2>
+      <p>${g.cardSummary}</p>
+    </div>
+    <span class="guide-card-link">Read guide &rarr;</span>
+  </a>`).join("")}
+</div>
+
+${ctaBandHTML()}`;
+
+  writeOut(
+    "times-tables/guides/index.html",
+    pageShell({
+      title: "Times Tables Guides for Parents & Teachers (Ages 6–10)",
+      description: "Practical parent and teacher guides for teaching times tables: best order to learn, Year 4 MTC check prep, hardest facts, age milestones and 5-minute routines.",
+      canonical: `${SITE_URL}/times-tables/guides/`,
+      activeNav: "guides",
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        name: "Times Tables Guides for Parents & Teachers",
+        url: `${SITE_URL}/times-tables/guides/`,
+        description: "Guides for teaching times tables to ages 6–10."
+      },
+      body: indexBody
+    })
+  );
+
+  // Individual guide pages
+  for (const g of GUIDES) {
+    const others = GUIDES.filter((o) => o.slug !== g.slug);
+    const body = `<div class="guide-shell">
+  <div class="page-top">
+    <p class="guide-breadcrumb"><a href="/times-tables/">Times Tables</a> &rsaquo; <a href="/times-tables/guides/">Guides</a></p>
+    <h1>${g.h1}</h1>
+  </div>
+  <p class="guide-intro">${g.intro}</p>
+
+  <article class="guide-article">
+    ${g.sectionsHTML}
+    <div class="guide-try-box">
+      <p><strong>${g.tryLabel}</strong></p>
+      <a class="btn-primary" href="${g.tryHref}">${g.tryButton}</a>
+    </div>
+  </article>
+</div>
+
+${ctaBandHTML()}
+
+<section class="content-section" aria-label="Common questions">
+  <h2>Common questions</h2>
+  <div class="faq-list">
+    ${g.faqs.map((f) => `<div class="faq-item">
+      <h3>${f.q}</h3>
+      <p>${f.a}</p>
+    </div>`).join("")}
+  </div>
+</section>
+
+<section class="content-section" aria-label="More guides">
+  <h2>More times tables guides</h2>
+  <div class="guides-grid">
+    ${others.slice(0, 4).map((o) => `<a class="guide-card" href="/times-tables/guides/${o.slug}/">
+      <div>
+        <h3>${o.cardTitle}</h3>
+        <p>${o.cardSummary}</p>
+      </div>
+      <span class="guide-card-link">Read guide &rarr;</span>
+    </a>`).join("")}
+  </div>
+</section>`;
+
+    const jsonLd = [
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        headline: g.title,
+        description: g.meta,
+        url: `${SITE_URL}/times-tables/guides/${g.slug}/`,
+        datePublished: TODAY,
+        dateModified: TODAY,
+        author: { "@type": "Person", name: "Priyans Brahmbhatt", url: SITE_URL }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: g.faqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a }
+        }))
+      }
+    ];
+
+    writeOut(
+      `times-tables/guides/${g.slug}/index.html`,
+      pageShell({
+        title: g.title,
+        description: g.meta,
+        canonical: `${SITE_URL}/times-tables/guides/${g.slug}/`,
+        activeNav: "guides",
+        wrapClass: "guide-wrap",
+        jsonLd,
+        body
+      })
+    );
+  }
+}
+
 // 5. sitemap.xml & robots.txt
 function buildSeoFiles() {
   const urls = [
@@ -934,6 +1284,8 @@ function buildSeoFiles() {
     ...TABLES.map((t) => ({ loc: `${SITE_URL}/times-tables/${t.slug}/`, priority: "0.9" })),
     { loc: `${SITE_URL}/times-tables/worksheets/`, priority: "0.9" },
     { loc: `${SITE_URL}/times-tables/speed-test/`, priority: "0.9" },
+    { loc: `${SITE_URL}/times-tables/guides/`, priority: "0.8" },
+    ...GUIDES.map((g) => ({ loc: `${SITE_URL}/times-tables/guides/${g.slug}/`, priority: "0.8" })),
     { loc: `${SITE_URL}/math-practice/`, priority: "0.7" },
     { loc: `${SITE_URL}/math-practice/privacy.html`, priority: "0.3" },
     { loc: `${SITE_URL}/shlokdeep/`, priority: "0.7" },
@@ -964,6 +1316,7 @@ buildHub();
 TABLES.forEach(buildTablePage);
 buildWorksheets();
 buildSpeedTest();
+buildGuides();
 buildSeoFiles();
 
-console.log(`Built 14 times-tables pages + sitemap.xml + robots.txt`);
+console.log(`Built ${14 + 1 + GUIDES.length} times-tables pages + sitemap.xml + robots.txt`);
