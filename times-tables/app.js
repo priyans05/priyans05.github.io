@@ -141,6 +141,10 @@
     var inputMode = "tap";
     var answered = 0;
     var correctCount = 0;
+    var blockAnswered = 0;
+    var blockCorrect = 0;
+    var blockMissed = [];
+    var inRecap = false;
     var locked = false;
     var advanceTimer = null;
     var retryQueue = [];
@@ -148,15 +152,19 @@
     var current = null;
 
     var metaEl = root.querySelector("[data-quiz-meta]");
+    var quizControls = root.querySelector(".quiz-controls");
+    var questionWrap = root.querySelector(".question-wrap");
     var questionEl = root.querySelector("[data-quiz-question]");
     var choicesEl = root.querySelector("[data-quiz-choices]");
     var typeForm = root.querySelector("[data-quiz-type-form]");
     var typeInput = root.querySelector("[data-quiz-type-input]");
     var modeBtn = root.querySelector("[data-quiz-mode-toggle]");
     var showMeBtn = root.querySelector("[data-quiz-showme-btn]");
+    var feedbackRow = root.querySelector(".feedback-row");
     var feedbackEl = root.querySelector("[data-quiz-feedback]");
     var nextBtn = root.querySelector("[data-quiz-next]");
     var showMeBox = root.querySelector("[data-quiz-showme-box]");
+    var recapBox = root.querySelector("[data-quiz-recap]");
 
     function pickQuestion() {
       if (retryQueue.length > 0 && answered > 0 && answered % 3 === 0) {
@@ -188,11 +196,81 @@
       }
     }
 
+    function showQuizRecap() {
+      inRecap = true;
+      locked = true;
+      if (advanceTimer) {
+        clearTimeout(advanceTimer);
+        advanceTimer = null;
+      }
+      questionWrap.hidden = true;
+      choicesEl.hidden = true;
+      typeForm.hidden = true;
+      feedbackRow.hidden = true;
+      showMeBox.hidden = true;
+      showMeBtn.disabled = true;
+      if (quizControls) quizControls.hidden = true;
+
+      var uniq = [];
+      var seen = {};
+      blockMissed.forEach(function (m) {
+        var k = m.a + "x" + m.b;
+        if (!seen[k] && uniq.length < 3) {
+          seen[k] = true;
+          uniq.push(m);
+        }
+      });
+
+      var trickyHTML = uniq.length
+        ? '<p class="quiz-recap-sub">Practise these again</p>' +
+          '<ul class="quiz-recap-tricky">' +
+          uniq.map(function (m) {
+            return "<li>" + m.a + " &times; " + m.b + " = " + m.answer + "</li>";
+          }).join("") +
+          "</ul>"
+        : "";
+
+      recapBox.innerHTML =
+        '<p class="quiz-recap-score">' + blockCorrect + " out of 10</p>" +
+        trickyHTML +
+        '<button type="button" class="btn-primary" data-quiz-keep-going>Keep practising</button>' +
+        '<p class="quiz-recap-link">Practise offline with <a href="https://apps.apple.com/app/id1456677395" rel="noopener">Math Practice for iPhone and iPad</a></p>';
+      recapBox.hidden = false;
+
+      var keepBtn = recapBox.querySelector("[data-quiz-keep-going]");
+      if (keepBtn) {
+        keepBtn.addEventListener("click", function () {
+          blockAnswered = 0;
+          blockCorrect = 0;
+          blockMissed = [];
+          inRecap = false;
+          recapBox.hidden = true;
+          questionWrap.hidden = false;
+          feedbackRow.hidden = false;
+          renderQuestion();
+        });
+        keepBtn.focus();
+      }
+    }
+
+    function advanceOrRecap() {
+      if (recapBox && blockAnswered >= 10) {
+        showQuizRecap();
+      } else {
+        renderQuestion();
+      }
+    }
+
     function renderQuestion() {
       if (advanceTimer) {
         clearTimeout(advanceTimer);
         advanceTimer = null;
       }
+      inRecap = false;
+      if (recapBox) recapBox.hidden = true;
+      if (quizControls) quizControls.hidden = false;
+      questionWrap.hidden = false;
+      feedbackRow.hidden = false;
       locked = false;
       current = pickQuestion();
       questionEl.textContent = current.a + " × " + current.b;
@@ -234,6 +312,8 @@
     function revealWrong(pickedVal, pickedBtn) {
       locked = true;
       answered++;
+      blockAnswered++;
+      blockMissed.push({ a: current.a, b: current.b, answer: current.answer });
       retryQueue.push({
         a: current.a,
         b: current.b,
@@ -278,6 +358,8 @@
         locked = true;
         answered++;
         correctCount++;
+        blockAnswered++;
+        blockCorrect++;
         var btns = choicesEl.querySelectorAll(".choice-btn");
         btns.forEach(function (b) {
           b.disabled = true;
@@ -291,7 +373,7 @@
         feedbackEl.className = "feedback-msg is-correct";
         feedbackEl.textContent = "✓ Yes, " + current.answer;
         updateMeta();
-        advanceTimer = setTimeout(renderQuestion, 900);
+        advanceTimer = setTimeout(advanceOrRecap, 900);
       } else {
         revealWrong(val, btn);
       }
@@ -300,7 +382,7 @@
     typeForm.addEventListener("submit", function (e) {
       e.preventDefault();
       if (locked) {
-        renderQuestion();
+        advanceOrRecap();
         return;
       }
       var raw = typeInput.value.trim();
@@ -311,12 +393,14 @@
         locked = true;
         answered++;
         correctCount++;
+        blockAnswered++;
+        blockCorrect++;
         typeInput.disabled = true;
         typeInput.classList.add("is-correct");
         feedbackEl.className = "feedback-msg is-correct";
         feedbackEl.textContent = "✓ Yes, " + current.answer;
         updateMeta();
-        advanceTimer = setTimeout(renderQuestion, 900);
+        advanceTimer = setTimeout(advanceOrRecap, 900);
       } else {
         revealWrong(val, null);
       }
@@ -334,14 +418,14 @@
       revealWrong(null, null);
     });
 
-    nextBtn.addEventListener("click", renderQuestion);
+    nextBtn.addEventListener("click", advanceOrRecap);
 
     document.addEventListener("keydown", function (e) {
-      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.metaKey || e.ctrlKey || e.altKey || inRecap) return;
       if (locked && !nextBtn.hidden && (e.key === "Enter" || e.key === " ")) {
         if (document.activeElement !== nextBtn) {
           e.preventDefault();
-          renderQuestion();
+          advanceOrRecap();
         }
         return;
       }
@@ -363,6 +447,9 @@
           activeTable = t === "mixed" ? "mixed" : parseInt(t, 10);
           answered = 0;
           correctCount = 0;
+          blockAnswered = 0;
+          blockCorrect = 0;
+          blockMissed = [];
           retryQueue = [];
           chipBtns.forEach(function (c) {
             c.setAttribute("aria-pressed", c === chip ? "true" : "false");
@@ -375,10 +462,11 @@
     renderQuestion();
   }
 
-  function buildWorksheetQuestions(tables, count, order) {
+  function buildWorksheetQuestions(tables, count, order, maxMultiplier) {
+    var maxM = maxMultiplier || 12;
     var pool = [];
     tables.forEach(function (t) {
-      for (var m = 1; m <= 12; m++) {
+      for (var m = 1; m <= maxM; m++) {
         pool.push({ a: t, b: m, answer: t * m });
       }
     });
@@ -408,6 +496,7 @@
   function renderWorksheetSheet(container, title, questions, includeAnswers) {
     var count = questions.length;
     var cols = count === 40 ? 4 : count === 30 ? 3 : 2;
+    var rowClass = count === 24 ? " rows-12" : "";
     var rowsHTML = questions.map(function (q, i) {
       return (
         '<div class="print-row">' +
@@ -428,7 +517,7 @@
       "<span>Score: ____ / " + count + "</span>" +
       "</div>" +
       "</div>" +
-      '<div class="print-grid cols-' + cols + '">' + rowsHTML + "</div>" +
+      '<div class="print-grid cols-' + cols + rowClass + '">' + rowsHTML + "</div>" +
       '<div class="print-sheet-footer">priyans.com/times-tables</div>' +
       "</div>";
 
@@ -448,12 +537,294 @@
         '<h2 class="print-sheet-title">' + title + " — Answer Key</h2>" +
         '<div class="print-sheet-fields"><span>' + count + " questions</span></div>" +
         "</div>" +
-        '<div class="print-grid cols-' + cols + '">' + ansRowsHTML + "</div>" +
+        '<div class="print-grid cols-' + cols + rowClass + '">' + ansRowsHTML + "</div>" +
         '<div class="print-sheet-footer">priyans.com/times-tables</div>' +
         "</div>";
     }
 
     container.innerHTML = html;
+  }
+
+  function wirePostPrintTip() {
+    var tip = document.querySelector("[data-post-print-tip]");
+    if (!tip) return;
+    var shown = false;
+    window.addEventListener("afterprint", function () {
+      if (shown) return;
+      shown = true;
+      tip.hidden = false;
+    });
+  }
+
+  function initChartPage() {
+    var root = document.querySelector("[data-chart-root]");
+    if (!root) return;
+    document.body.classList.add("is-chart-page");
+
+    var readout = root.querySelector("[data-chart-readout]");
+    var grid = root.querySelector("[data-chart-grid]");
+    var printBtn = root.querySelector("[data-chart-print]");
+    var pinned = null;
+    var active = null;
+
+    var html = '<div class="mult-head" aria-hidden="true">&times;</div>';
+    for (var c = 1; c <= 12; c++) {
+      html += '<div class="mult-head" data-col-head="' + c + '">' + c + "</div>";
+    }
+    for (var r = 1; r <= 12; r++) {
+      html += '<div class="mult-head" data-row-head="' + r + '">' + r + "</div>";
+      for (var col = 1; col <= 12; col++) {
+        var prod = r * col;
+        var cls = (r === col ? " is-square" : "") + (prod >= 100 ? " is-triple" : "");
+        html +=
+          '<button type="button" class="mult-cell' + cls + '" data-r="' + r + '" data-c="' + col +
+          '" aria-label="' + r + " times " + col + " equals " + prod + '">' +
+          prod + "</button>";
+      }
+    }
+    grid.innerHTML = html;
+
+    function highlight(r, c) {
+      active = { r: r, c: c };
+      grid.querySelectorAll(".is-band, .is-active").forEach(function (el) {
+        el.classList.remove("is-band", "is-active");
+      });
+      if (!r || !c) {
+        readout.textContent = "Tap any square";
+        return;
+      }
+      var rh = grid.querySelector('[data-row-head="' + r + '"]');
+      var ch = grid.querySelector('[data-col-head="' + c + '"]');
+      if (rh) rh.classList.add("is-band");
+      if (ch) ch.classList.add("is-band");
+      grid.querySelectorAll('[data-r="' + r + '"], [data-c="' + c + '"]').forEach(function (el) {
+        el.classList.add("is-band");
+      });
+      var cell = grid.querySelector('[data-r="' + r + '"][data-c="' + c + '"]');
+      if (cell) cell.classList.add("is-active");
+      readout.textContent = r + " × " + c + " = " + (r * c);
+    }
+
+    grid.addEventListener("pointerover", function (e) {
+      if (pinned) return;
+      var cell = e.target.closest(".mult-cell");
+      if (cell) highlight(parseInt(cell.dataset.r, 10), parseInt(cell.dataset.c, 10));
+    });
+
+    grid.addEventListener("pointerleave", function () {
+      if (!pinned) highlight(null, null);
+    });
+
+    grid.addEventListener("click", function (e) {
+      var cell = e.target.closest(".mult-cell");
+      if (!cell) return;
+      var r = parseInt(cell.dataset.r, 10);
+      var c = parseInt(cell.dataset.c, 10);
+      if (pinned && pinned.r === r && pinned.c === c) {
+        pinned = null;
+        highlight(null, null);
+      } else {
+        pinned = { r: r, c: c };
+        highlight(r, c);
+      }
+    });
+
+    grid.addEventListener("keydown", function (e) {
+      var cell = e.target.closest(".mult-cell");
+      if (!cell) return;
+      var r = parseInt(cell.dataset.r, 10);
+      var c = parseInt(cell.dataset.c, 10);
+      if (e.key === "ArrowRight") c = Math.min(12, c + 1);
+      else if (e.key === "ArrowLeft") c = Math.max(1, c - 1);
+      else if (e.key === "ArrowDown") r = Math.min(12, r + 1);
+      else if (e.key === "ArrowUp") r = Math.max(1, r - 1);
+      else return;
+      e.preventDefault();
+      pinned = { r: r, c: c };
+      highlight(r, c);
+      var next = grid.querySelector('[data-r="' + r + '"][data-c="' + c + '"]');
+      if (next) next.focus();
+    });
+
+    if (printBtn) {
+      printBtn.addEventListener("click", function () {
+        window.print();
+      });
+    }
+  }
+
+  function initFlashcardsPage() {
+    var root = document.querySelector("[data-flashcards-root]");
+    if (!root) return;
+
+    var TRICKY_10 = [
+      [7, 8], [6, 8], [6, 7], [7, 7], [8, 9],
+      [7, 9], [7, 12], [8, 12], [9, 12], [12, 12]
+    ];
+
+    var deck = [];
+    var doneCount = 0;
+    var totalTarget = 12;
+    var flipped = false;
+    var current = null;
+    var filter = "mixed";
+
+    var chips = root.querySelectorAll("[data-fc-table]");
+    var progressEl = root.querySelector("[data-fc-progress]");
+    var cardBtn = root.querySelector("[data-fc-card]");
+    var faceEl = root.querySelector("[data-fc-face]");
+    var actionsEl = root.querySelector("[data-fc-actions]");
+    var againBtn = root.querySelector("[data-fc-again]");
+    var gotBtn = root.querySelector("[data-fc-got]");
+
+    function buildDeck() {
+      var cards = [];
+      if (filter === "tricky") {
+        cards = shuffle(TRICKY_10.map(function (p) { return { a: p[0], b: p[1], answer: p[0] * p[1] }; }));
+      } else if (filter === "mixed") {
+        var used = {};
+        while (cards.length < 12) {
+          var a = ALL_TABLES[randInt(0, ALL_TABLES.length - 1)];
+          var b = randInt(2, 12);
+          var k = a + "x" + b;
+          if (!used[k]) {
+            used[k] = true;
+            cards.push({ a: a, b: b, answer: a * b });
+          }
+        }
+      } else {
+        var t = parseInt(filter, 10);
+        for (var m = 1; m <= 12; m++) {
+          cards.push({ a: t, b: m, answer: t * m });
+        }
+        cards = shuffle(cards);
+      }
+      deck = cards;
+      doneCount = 0;
+      totalTarget = cards.length;
+      showNext();
+    }
+
+    function renderFace(html) {
+      faceEl.classList.add("is-fading");
+      setTimeout(function () {
+        faceEl.innerHTML = html;
+        faceEl.classList.remove("is-fading");
+      }, 90);
+    }
+
+    function showNext() {
+      flipped = false;
+      actionsEl.hidden = true;
+      if (deck.length === 0) {
+        current = null;
+        progressEl.textContent = totalTarget + " of " + totalTarget;
+        renderFace(
+          '<p class="flash-answer">Set complete</p>' +
+          '<p class="flash-hint">Tap the card to shuffle a fresh set</p>'
+        );
+        return;
+      }
+      current = deck.shift();
+      progressEl.textContent = (doneCount + 1) + " of " + totalTarget;
+      renderFace(
+        '<p class="flash-q">' + current.a + " &times; " + current.b + "</p>" +
+        '<p class="flash-hint">Tap card or press Space to flip</p>'
+      );
+    }
+
+    function flip() {
+      if (!current) {
+        buildDeck();
+        return;
+      }
+      if (flipped) return;
+      flipped = true;
+      actionsEl.hidden = false;
+      renderFace(
+        '<p class="flash-back-eq">' + current.a + " &times; " + current.b + "</p>" +
+        '<p class="flash-answer">' + current.answer + "</p>" +
+        buildShowMeHTML(current.a, current.b)
+      );
+    }
+
+    cardBtn.addEventListener("click", flip);
+
+    againBtn.addEventListener("click", function () {
+      if (!current) return;
+      var pos = Math.min(3, deck.length);
+      deck.splice(pos, 0, current);
+      showNext();
+    });
+
+    gotBtn.addEventListener("click", function () {
+      if (!current) return;
+      doneCount++;
+      showNext();
+    });
+
+    chips.forEach(function (c) {
+      c.addEventListener("click", function () {
+        filter = c.getAttribute("data-fc-table");
+        chips.forEach(function (x) {
+          x.setAttribute("aria-pressed", x === c ? "true" : "false");
+        });
+        buildDeck();
+      });
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === " " && document.activeElement !== againBtn && document.activeElement !== gotBtn) {
+        e.preventDefault();
+        if (!flipped) flip();
+      }
+    });
+
+    buildDeck();
+  }
+
+  function initYearWorksheetsPage() {
+    var root = document.querySelector("[data-year-ws-root]");
+    if (!root) return;
+
+    var config = JSON.parse(root.getAttribute("data-year-config"));
+    var country = "uk";
+    var includeKey = true;
+
+    var countryBtns = root.querySelectorAll("[data-year-country]");
+    var keyToggle = root.querySelector("[data-year-key]");
+    var printBtn = root.querySelector("[data-year-print]");
+    var shuffleBtn = root.querySelector("[data-year-shuffle]");
+    var previewEl = root.querySelector("[data-year-preview]");
+
+    function render() {
+      var spec = config[country];
+      var qs = buildWorksheetQuestions(spec.tables, 24, "mixed", spec.maxMultiplier || 12);
+      renderWorksheetSheet(previewEl, spec.title, qs, includeKey);
+    }
+
+    countryBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        country = b.getAttribute("data-year-country");
+        countryBtns.forEach(function (x) {
+          x.setAttribute("aria-pressed", x === b ? "true" : "false");
+        });
+        render();
+      });
+    });
+
+    keyToggle.addEventListener("change", function () {
+      includeKey = keyToggle.checked;
+      render();
+    });
+
+    shuffleBtn.addEventListener("click", render);
+    printBtn.addEventListener("click", function () {
+      window.print();
+    });
+
+    render();
   }
 
   function initSingleTablePrint() {
@@ -816,5 +1187,9 @@
     initSingleTablePrint();
     initWorksheetsPage();
     initSpeedTest();
+    initChartPage();
+    initFlashcardsPage();
+    initYearWorksheetsPage();
+    wirePostPrintTip();
   });
 })();
