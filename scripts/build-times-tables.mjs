@@ -1595,7 +1595,17 @@ Allow: /
 Sitemap: ${SITE_URL}/sitemap.xml
 `;
 
-  writeOut("sitemap.xml", sitemap);
+  writeOut("sitemap-times-tables.xml", sitemap);
+  const indexEntries = [`  <sitemap><loc>${SITE_URL}/sitemap-times-tables.xml</loc><lastmod>${TODAY}</lastmod></sitemap>`];
+  if (fs.existsSync(path.join(ROOT, "sitemap-gita.xml"))) {
+    indexEntries.push(`  <sitemap><loc>${SITE_URL}/sitemap-gita.xml</loc><lastmod>${TODAY}</lastmod></sitemap>`);
+  }
+  const indexXml = `<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${indexEntries.join("\n")}
+</sitemapindex>
+`;
+  writeOut("sitemap.xml", indexXml);
   writeOut("robots.txt", robots);
 }
 
