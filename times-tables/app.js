@@ -753,7 +753,7 @@
         "</div>" +
         missedHTML +
         '<div class="ws-actions"><button type="button" class="btn-primary" data-speed-again>Try another 25</button></div>' +
-        '<p class="quiet-cta-line">For grown-ups: Practise offline with handwriting in <a href="https://apps.apple.com/app/id1456677395" rel="noopener">Math Practice for iPhone and iPad</a> — no ads, no accounts, one-time Family Pack US$3.99.</p>';
+        '<p class="quiet-cta-line">For grown-ups: Practise offline with handwriting in <a href="https://apps.apple.com/app/id1456677395" rel="noopener">Math Practice for iPhone and iPad</a> — free to play, no ads, no subscriptions.</p>';
 
       var againBtn = recapArea.querySelector("[data-speed-again]");
       if (againBtn) againBtn.addEventListener("click", start);
