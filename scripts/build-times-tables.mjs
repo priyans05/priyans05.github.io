@@ -425,6 +425,8 @@ function footerHTML() {
     <span>Math Practice · No ads, no accounts, no tracking.</span>
     <nav aria-label="Footer">
       <a href="/times-tables/">Practice</a>
+      <a href="/times-tables/chart/">12&times;12 Chart</a>
+      <a href="/times-tables/flashcards/">Flashcards</a>
       <a href="/times-tables/worksheets/">Worksheets</a>
       <a href="/times-tables/speed-test/">Speed Check</a>
       <a href="/times-tables/guides/">Guides</a>
@@ -484,6 +486,7 @@ function quizCardHTML(tableValue, mode) {
     </div>
   </div>
   <div class="show-me-box" data-quiz-showme-box hidden></div>
+  <div class="quiz-recap" data-quiz-recap hidden></div>
 </section>`;
 }
 
@@ -563,6 +566,20 @@ function buildHub() {
         <div>
           <strong>Times tables speed check</strong>
           <span>25 questions with an optional 6-second timer.</span>
+        </div>
+        <span class="tool-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="tool-link" href="/times-tables/chart/">
+        <div>
+          <strong>Printable 12&times;12 chart</strong>
+          <span>Interactive grid + single-page wall poster PDF.</span>
+        </div>
+        <span class="tool-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="tool-link" href="/times-tables/flashcards/">
+        <div>
+          <strong>Times tables flashcards</strong>
+          <span>Flip cards with visual dot explanations on the back.</span>
         </div>
         <span class="tool-arrow" aria-hidden="true">&rarr;</span>
       </a>
@@ -798,11 +815,22 @@ function buildWorksheets() {
           <button type="button" class="btn-primary" data-ws-print>Print / Save PDF</button>
           <button type="button" class="btn-secondary" data-ws-shuffle>New questions</button>
         </div>
+        <p class="post-print-tip" data-post-print-tip hidden>Next: practise these offline on iPhone or iPad in <a href="${APP_STORE_URL}" rel="noopener">Math Practice</a>.</p>
       </div>
     </div>
   </div>
 
   <div class="ws-preview-wrap" data-ws-preview aria-live="polite"></div>
+</section>
+
+<section class="content-section" aria-label="Worksheets by school year">
+  <h2>Worksheets by school year</h2>
+  <div class="other-tables">
+    <a class="chip" href="/times-tables/year-2-worksheets/">Year 2 worksheets</a>
+    <a class="chip" href="/times-tables/year-3-worksheets/">Year 3 worksheets</a>
+    <a class="chip" href="/times-tables/year-4-worksheets/">Year 4 worksheets</a>
+    <a class="chip" href="/times-tables/chart/">Printable 12&times;12 chart</a>
+  </div>
 </section>
 
 ${ctaBandHTML()}
@@ -1276,13 +1304,272 @@ ${ctaBandHTML()}
   }
 }
 
+// 4b. Printable 12x12 Times Tables Chart: /times-tables/chart/
+function buildChartPage() {
+  const body = `<div class="page-top">
+  <h1>Printable times tables chart <span class="nowrap">(1 to 12)</span></h1>
+</div>
+
+<section data-chart-root>
+  <div class="chart-toolbar">
+    <p class="chart-readout" data-chart-readout aria-live="polite">Tap any square</p>
+    <button type="button" class="btn-primary" data-chart-print>Print / Save PDF poster</button>
+  </div>
+  <p class="post-print-tip" data-post-print-tip hidden>Next: practise these offline on iPhone or iPad in <a href="${APP_STORE_URL}" rel="noopener">Math Practice</a>.</p>
+
+  <div class="chart-card">
+    <h2 class="chart-print-header">Times Tables Chart (1 to 12)</h2>
+    <div class="mult-grid" data-chart-grid role="grid" aria-label="1 to 12 multiplication chart"></div>
+    <p class="chart-print-footer">priyans.com/times-tables</p>
+  </div>
+</section>
+
+${ctaBandHTML()}
+
+<section class="content-section" aria-label="How to use the multiplication chart">
+  <h2>Using the 12 &times; 12 chart</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <h3>Why are the diagonal squares outlined?</h3>
+      <p>The diagonal marks square numbers (1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144). Everything above the diagonal mirrors everything below it, cutting the facts to memorise nearly in half.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How does the printout fit on one page?</h3>
+      <p>Click <strong>Print / Save PDF poster</strong>. All site menus hide automatically and the 12 &times; 12 grid prints cleanly in black on white for both A4 and US Letter paper.</p>
+    </div>
+  </div>
+</section>`;
+
+  writeOut(
+    "times-tables/chart/index.html",
+    pageShell({
+      title: "Printable Times Tables Chart 1 to 12 (Interactive Grid & PDF)",
+      description: "Interactive 1 to 12 times tables chart with row/column highlight and one-click printable A4/Letter wall poster PDF. Free, zero ads or sign-in.",
+      canonical: `${SITE_URL}/times-tables/chart/`,
+      activeNav: "hub",
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        name: "Printable Times Tables Chart (1 to 12)",
+        url: `${SITE_URL}/times-tables/chart/`,
+        applicationCategory: "EducationalApplication",
+        operatingSystem: "Any",
+        isAccessibleForFree: true,
+        description: "Interactive 1–12 multiplication chart and printable single-page PDF wall poster."
+      },
+      body
+    })
+  );
+}
+
+// 4c. Online Flashcards: /times-tables/flashcards/
+function buildFlashcardsPage() {
+  const chipsHTML = [
+    `<button type="button" class="chip" data-fc-table="mixed" aria-pressed="true">Mixed</button>`,
+    `<button type="button" class="chip" data-fc-table="tricky" aria-pressed="false">Tricky 10</button>`,
+    ...TABLES.map((t) => `<button type="button" class="chip" data-fc-table="${t.n}" aria-pressed="false">${t.n}&times;</button>`)
+  ].join("");
+
+  const body = `<div class="page-top">
+  <h1>Times tables flashcards</h1>
+</div>
+
+<section data-flashcards-root>
+  <div class="chips" role="group" aria-label="Choose flashcard set">${chipsHTML}</div>
+
+  <div class="flash-shell">
+    <div class="flash-meta-row">
+      <span>Flip to check</span>
+      <span data-fc-progress>1 of 12</span>
+    </div>
+    <button type="button" class="flash-card" data-fc-card aria-live="polite">
+      <div class="flash-face" data-fc-face>
+        <p class="flash-q">7 &times; 8</p>
+        <p class="flash-hint">Tap card or press Space to flip</p>
+      </div>
+    </button>
+    <div class="flash-actions" data-fc-actions hidden>
+      <button type="button" class="btn-secondary" data-fc-again>Practise again</button>
+      <button type="button" class="btn-primary" data-fc-got>Got it</button>
+    </div>
+  </div>
+</section>
+
+${ctaBandHTML()}
+
+<section class="content-section" aria-label="About flashcards">
+  <h2>Calm flashcard review</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <h3>What does &ldquo;Practise again&rdquo; do?</h3>
+      <p>It slips the card back into the deck three cards later so your child recalls the answer while the visual dot array is still fresh.</p>
+    </div>
+    <div class="faq-item">
+      <h3>What is in the Tricky 10 set?</h3>
+      <p>The ten multiplication facts children miss most often: 7&times;8, 6&times;8, 6&times;7, 7&times;7, 8&times;9, 7&times;9, 7&times;12, 8&times;12, 9&times;12 and 12&times;12.</p>
+    </div>
+  </div>
+</section>`;
+
+  writeOut(
+    "times-tables/flashcards/index.html",
+    pageShell({
+      title: "Free Online Times Tables Flashcards (2× to 12× & Tricky 10)",
+      description: "Practise multiplication flashcards free online. Tap or press Space to flip and see a visual dot explanation on the back. No ads, timers or sign-in.",
+      canonical: `${SITE_URL}/times-tables/flashcards/`,
+      activeNav: "hub",
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        name: "Free Online Times Tables Flashcards",
+        url: `${SITE_URL}/times-tables/flashcards/`,
+        applicationCategory: "EducationalApplication",
+        operatingSystem: "Any",
+        isAccessibleForFree: true,
+        description: "Interactive times tables flashcards for 2×–12× and Tricky 10 with visual dot arrays on the back."
+      },
+      body
+    })
+  );
+}
+
+// 4d. Year 2, Year 3, Year 4 Worksheet pages
+const YEAR_PAGES = [
+  {
+    slug: "year-2-worksheets",
+    year: "Year 2",
+    title: "Year 2 Times Tables Worksheets PDF (2×, 5× & 10× — Free Printable)",
+    meta: "Free printable Year 2 times tables worksheets (24 questions + answer key). Switch between England (2, 5, 10), Australia v9 (equal groups & 2s) and US Grade 2.",
+    h1: "Year 2 times tables worksheets",
+    rows: [
+      { label: "Australia v9", text: "AC9M2N04: equal groups, arrays, skip-counting and early 2s." },
+      { label: "England", text: "Multiplication and division facts for the 2, 5 and 10 tables (this sheet covers multiplication)." },
+      { label: "US (Grade 2)", text: "Equal groups and rectangular arrays up to 5 × 5." }
+    ],
+    config: {
+      uk: { title: "Year 2 Times Tables Worksheet (2×, 5×, 10×)", tables: [2, 5, 10], maxMultiplier: 12 },
+      au: { title: "Year 2 Multiplication Worksheet — Australia (2×, 5×, 10× starter)", tables: [2, 5, 10], maxMultiplier: 10 },
+      us: { title: "Grade 2 Multiplication Worksheet (2× to 5× arrays)", tables: [2, 3, 4, 5], maxMultiplier: 5 }
+    }
+  },
+  {
+    slug: "year-3-worksheets",
+    year: "Year 3",
+    title: "Year 3 Times Tables Worksheets PDF (Free Printable — AU, UK & US)",
+    meta: "Free printable Year 3 times tables worksheets (24 questions + answer key). Switch between England (3, 4, 8), Australia v9 (3, 4, 5, 10) and US Grade 3.",
+    h1: "Year 3 times tables worksheets",
+    rows: [
+      { label: "Australia v9", text: "AC9M3A03: recall and proficiency with 3, 4, 5 and 10 times tables." },
+      { label: "England", text: "Multiplication and division facts for the 3, 4 and 8 tables (this sheet covers multiplication)." },
+      { label: "US (Grade 3)", text: "Know from memory all products of two one-digit numbers (up to 9 × 9)." }
+    ],
+    config: {
+      uk: { title: "Year 3 Times Tables Worksheet — England (3×, 4×, 8×)", tables: [3, 4, 8], maxMultiplier: 12 },
+      au: { title: "Year 3 Times Tables Worksheet — Australia v9 (3×, 4×, 5×, 10×)", tables: [3, 4, 5, 10], maxMultiplier: 10 },
+      us: { title: "Grade 3 Multiplication Worksheet — US (2× to 9×)", tables: [2, 3, 4, 5, 6, 7, 8, 9], maxMultiplier: 9 }
+    }
+  },
+  {
+    slug: "year-4-worksheets",
+    year: "Year 4",
+    title: "Year 4 Times Tables Worksheets PDF (MTC & Australia v9 — Free)",
+    meta: "Free printable Year 4 times tables worksheets (24 questions + answer key). Switch between England MTC (to 12×12), Australia v9 (to 10×10) and US Grade 4.",
+    h1: "Year 4 times tables worksheets",
+    rows: [
+      { label: "Australia v9", text: "AC9M4A02: recall all multiplication facts up to 10 × 10 and extend mentally." },
+      { label: "England", text: "Multiplication and division facts up to 12 × 12 for the MTC (this sheet covers multiplication)." },
+      { label: "US (Grade 4)", text: "Review all facts to 12 × 12 to support multi-digit multiplication." }
+    ],
+    config: {
+      uk: { title: "Year 4 Times Tables Worksheet — England MTC (2× to 12×)", tables: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], maxMultiplier: 12 },
+      au: { title: "Year 4 Times Tables Worksheet — Australia v9 (2× to 10×)", tables: [2, 3, 4, 5, 6, 7, 8, 9, 10], maxMultiplier: 10 },
+      us: { title: "Grade 4 Multiplication Review Worksheet — US (2× to 12×)", tables: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], maxMultiplier: 12 }
+    }
+  }
+];
+
+function buildYearWorksheetPages() {
+  for (const y of YEAR_PAGES) {
+    const configAttr = JSON.stringify(y.config).replace(/"/g, "&quot;");
+    const body = `<div class="page-top">
+  <h1>${y.h1}</h1>
+</div>
+
+<ul class="curriculum-rows" aria-label="${y.year} curriculum targets">
+  ${y.rows.map((r) => `<li><strong>${r.label}</strong><span>${r.text}</span></li>`).join("")}
+</ul>
+
+<section data-year-ws-root data-year-config="${configAttr}">
+  <div class="card ws-controls-card">
+    <div class="year-bar">
+      <div>
+        <span class="control-group-label">Curriculum set</span>
+        <div class="segmented" role="group" aria-label="Choose curriculum">
+          <button type="button" data-year-country="uk" aria-pressed="true">England</button>
+          <button type="button" data-year-country="au" aria-pressed="false">Australia v9</button>
+          <button type="button" data-year-country="us" aria-pressed="false">US</button>
+        </div>
+      </div>
+      <label class="check-toggle">
+        <input type="checkbox" data-year-key checked>
+        <span>Answer key (page 2)</span>
+      </label>
+      <div class="ws-actions" style="margin-top:0;">
+        <button type="button" class="btn-primary" data-year-print>Print / Save PDF</button>
+        <button type="button" class="btn-secondary" data-year-shuffle>New questions</button>
+      </div>
+    </div>
+    <p class="post-print-tip" data-post-print-tip hidden>Next: practise these offline on iPhone or iPad in <a href="${APP_STORE_URL}" rel="noopener">Math Practice</a>.</p>
+  </div>
+
+  <div class="ws-preview-wrap" data-year-preview aria-live="polite"></div>
+</section>
+
+${ctaBandHTML()}
+
+<section class="content-section" aria-label="More year worksheets">
+  <h2>Other school years &amp; tools</h2>
+  <div class="other-tables">
+    ${YEAR_PAGES.filter((o) => o.slug !== y.slug).map((o) => `<a class="chip" href="/times-tables/${o.slug}/">${o.year} worksheets</a>`).join("")}
+    <a class="chip" href="/times-tables/worksheets/">Custom worksheet builder</a>
+    <a class="chip" href="/times-tables/chart/">Printable 12&times;12 chart</a>
+    <a class="chip" href="/times-tables/speed-test/">25-question speed check</a>
+  </div>
+</section>`;
+
+    writeOut(
+      `times-tables/${y.slug}/index.html`,
+      pageShell({
+        title: y.title,
+        description: y.meta,
+        canonical: `${SITE_URL}/times-tables/${y.slug}/`,
+        activeNav: "worksheets",
+        jsonLd: {
+          "@context": "https://schema.org",
+          "@type": "LearningResource",
+          name: y.h1,
+          url: `${SITE_URL}/times-tables/${y.slug}/`,
+          learningResourceType: "Worksheet",
+          educationalLevel: y.year,
+          isAccessibleForFree: true,
+          description: y.meta
+        },
+        body
+      })
+    );
+  }
+}
+
 // 5. sitemap.xml & robots.txt
 function buildSeoFiles() {
   const urls = [
     { loc: `${SITE_URL}/`, priority: "0.9" },
     { loc: `${SITE_URL}/times-tables/`, priority: "1.0" },
     ...TABLES.map((t) => ({ loc: `${SITE_URL}/times-tables/${t.slug}/`, priority: "0.9" })),
+    { loc: `${SITE_URL}/times-tables/chart/`, priority: "0.9" },
+    { loc: `${SITE_URL}/times-tables/flashcards/`, priority: "0.9" },
     { loc: `${SITE_URL}/times-tables/worksheets/`, priority: "0.9" },
+    ...YEAR_PAGES.map((y) => ({ loc: `${SITE_URL}/times-tables/${y.slug}/`, priority: "0.9" })),
     { loc: `${SITE_URL}/times-tables/speed-test/`, priority: "0.9" },
     { loc: `${SITE_URL}/times-tables/guides/`, priority: "0.8" },
     ...GUIDES.map((g) => ({ loc: `${SITE_URL}/times-tables/guides/${g.slug}/`, priority: "0.8" })),
@@ -1314,9 +1601,12 @@ Sitemap: ${SITE_URL}/sitemap.xml
 
 buildHub();
 TABLES.forEach(buildTablePage);
+buildChartPage();
+buildFlashcardsPage();
 buildWorksheets();
+buildYearWorksheetPages();
 buildSpeedTest();
 buildGuides();
 buildSeoFiles();
 
-console.log(`Built ${14 + 1 + GUIDES.length} times-tables pages + sitemap.xml + robots.txt`);
+console.log(`Built ${14 + 1 + GUIDES.length + 2 + YEAR_PAGES.length} times-tables pages + sitemap.xml + robots.txt`);

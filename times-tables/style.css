@@ -1151,6 +1151,344 @@ h3 {
   color: var(--accent);
 }
 
+/* Phase 2: Chart, Flashcards, Year Worksheets, Quiz Recap */
+.quiz-recap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 256px;
+  padding: 16px 8px 8px;
+  gap: 12px;
+}
+
+.quiz-recap-score {
+  margin: 0;
+  font-family: var(--font-num);
+  font-size: clamp(40px, 9vw, 56px);
+  line-height: 1.05;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.quiz-recap-sub {
+  margin: 4px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.quiz-recap-tricky {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+}
+
+.quiz-recap-tricky li {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  font-family: var(--font-num);
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.quiz-recap-link {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.post-print-tip {
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.post-print-tip a {
+  font-weight: 600;
+}
+
+/* 12x12 Multiplication Chart */
+.chart-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--paper);
+  padding: 10px 0 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.chart-readout {
+  margin: 0;
+  font-family: var(--font-num);
+  font-size: clamp(24px, 5vw, 32px);
+  line-height: 1.1;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.chart-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 24px;
+  padding: 10px;
+}
+
+@media (min-width: 700px) {
+  .chart-card {
+    padding: 20px;
+  }
+}
+
+.mult-grid {
+  display: grid;
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+  gap: 2px;
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 700px) {
+  .mult-grid {
+    gap: 5px;
+  }
+}
+
+.mult-head,
+.mult-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  border-radius: 6px;
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  user-select: none;
+  box-sizing: border-box;
+}
+
+@media (min-width: 520px) {
+  .mult-head,
+  .mult-cell {
+    font-size: 15px;
+    border-radius: 9px;
+  }
+}
+
+@media (min-width: 860px) {
+  .mult-head,
+  .mult-cell {
+    font-size: 18px;
+    border-radius: 11px;
+  }
+}
+
+.mult-head {
+  background: var(--paper);
+  color: var(--ink-2);
+}
+
+.mult-cell {
+  appearance: none;
+  font-family: var(--font-num);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  padding: 0;
+  touch-action: manipulation;
+}
+
+@media (max-width: 519px) {
+  .mult-cell.is-triple {
+    font-size: 10px;
+  }
+}
+
+.mult-cell.is-square {
+  border: 1.5px solid var(--tile-border);
+}
+
+.mult-head.is-band,
+.mult-cell.is-band {
+  background: var(--tile);
+}
+
+.mult-cell.is-active {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: var(--on-accent) !important;
+}
+
+.chart-print-header,
+.chart-print-footer {
+  display: none;
+}
+
+/* Flashcards */
+.flash-shell {
+  max-width: 520px;
+  margin: 14px auto 0;
+}
+
+.flash-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.flash-card {
+  appearance: none;
+  width: 100%;
+  min-height: 290px;
+  padding: 28px 22px;
+  border-radius: 24px;
+  border: 1.5px solid var(--tile-border);
+  background: var(--surface);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.flash-face {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  opacity: 1;
+  transition: opacity 0.2s ease;
+}
+
+.flash-face.is-fading {
+  opacity: 0;
+}
+
+.flash-q {
+  margin: 0;
+  font-family: var(--font-num);
+  font-size: clamp(56px, 14vw, 72px);
+  line-height: 1.05;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.flash-hint {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.flash-answer {
+  margin: 0;
+  font-family: var(--font-num);
+  font-size: clamp(52px, 13vw, 68px);
+  line-height: 1.05;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.flash-back-eq {
+  margin: 0;
+  font-family: var(--font-num);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.flash-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+  min-height: 52px;
+}
+
+.flash-actions .btn-primary,
+.flash-actions .btn-secondary {
+  min-height: 52px;
+  width: 100%;
+  font-size: 16px;
+}
+
+/* Year worksheets */
+.curriculum-rows {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.curriculum-rows li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 10px 16px;
+  font-size: 15px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.curriculum-rows li:last-child {
+  border-bottom: 0;
+}
+
+.curriculum-rows strong {
+  min-width: 120px;
+}
+
+.year-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 16px;
+  margin-bottom: 0;
+}
+
+.year-bar .segmented button,
+.year-bar .check-toggle,
+.year-bar .btn-primary,
+.year-bar .btn-secondary {
+  min-height: 42px;
+}
+
+.year-bar .segmented button {
+  padding: 0 14px;
+}
+
 .site-footer {
   margin-top: 44px;
   padding: 20px 0 36px;
@@ -1510,6 +1848,11 @@ h3 {
   }
 }
 
+@page chart-landscape {
+  size: landscape;
+  margin: 10mm;
+}
+
 @media print {
   @page {
     margin: 15mm;
@@ -1523,6 +1866,7 @@ h3 {
   .site-header,
   .page-top,
   .hero-grid,
+  .curriculum-rows,
   .cta-band,
   .content-section,
   .site-footer,
@@ -1635,12 +1979,95 @@ h3 {
     width: 15mm;
   }
 
+  .print-grid.rows-12 {
+    grid-template-rows: repeat(12, 1fr);
+  }
+
+  .print-grid.rows-12 .print-row {
+    min-height: 16mm;
+    padding-top: 4mm;
+  }
+
   .print-sheet-footer {
     margin-top: auto;
     border-top: 0.75pt solid #888888;
     padding-top: 3mm;
     font-size: 10pt;
     color: #000000;
+  }
+
+  /* Chart landscape wall poster print */
+  body.is-chart-page {
+    page: chart-landscape;
+    background: #ffffff !important;
+  }
+
+  .chart-toolbar,
+  .post-print-tip {
+    display: none !important;
+  }
+
+  body.is-chart-page .chart-card {
+    border: 0 !important;
+    padding: 0 2mm !important;
+    margin: 0 !important;
+    width: 100%;
+    box-sizing: border-box;
+    background: #ffffff !important;
+  }
+
+  body.is-chart-page .chart-print-header {
+    display: block !important;
+    margin: 0 0 4mm;
+    font-size: 18pt;
+    font-weight: 700;
+    color: #000000;
+    text-align: center;
+  }
+
+  body.is-chart-page .mult-grid {
+    gap: 1.4mm !important;
+    width: 100%;
+    max-width: none;
+    height: 158mm;
+    grid-template-rows: repeat(13, 1fr);
+    margin: 0;
+    box-sizing: border-box;
+  }
+
+  body.is-chart-page .mult-head,
+  body.is-chart-page .mult-cell {
+    aspect-ratio: auto !important;
+    height: 100%;
+    font-family: var(--font-num) !important;
+    font-variant-numeric: tabular-nums !important;
+    letter-spacing: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 0.6pt solid #cccccc !important;
+    border-radius: 3px !important;
+    font-size: 15pt !important;
+    min-height: 0 !important;
+    box-sizing: border-box;
+  }
+
+  body.is-chart-page .mult-head {
+    font-weight: 800 !important;
+    font-size: 16pt !important;
+    border-color: #000000 !important;
+  }
+
+  body.is-chart-page .mult-cell.is-square {
+    border: 1.6pt solid #444444 !important;
+    font-weight: 800 !important;
+  }
+
+  body.is-chart-page .chart-print-footer {
+    display: block !important;
+    margin-top: 4mm;
+    font-size: 10pt;
+    color: #000000;
+    text-align: right;
   }
 
   .answer-key-sheet {
