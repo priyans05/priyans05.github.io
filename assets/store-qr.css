@@ -1,0 +1,27 @@
+.store-qr {
+  display: none;
+}
+@media screen and (min-width: 960px) and (pointer: fine) {
+  .store-qr {
+    display: block;
+    float: right;
+    margin: 0 0 0 20px;
+    width: 141px;
+    font: 500 14px/1.4 system-ui, sans-serif;
+    text-align: center;
+  }
+  .store-qr img {
+    display: block;
+    border-radius: 8px;
+    margin-bottom: 4px;
+  }
+  .lamp-band, .record-download {
+    display: flow-root;
+  }
+  .cta-band:has(.store-qr) {
+    grid-template-columns: minmax(0, 1fr) 184px 141px;
+  }
+  .cta-band .store-qr {
+    margin: 0;
+  }
+}

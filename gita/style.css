@@ -221,6 +221,18 @@ input:focus-visible {
   }
 }
 
+@media (max-width: 365px) {
+  .site-header .col {
+    flex-wrap: wrap;
+    gap: 0 8px;
+  }
+
+  .site-nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
 .site-nav a {
   color: var(--ink-soft);
   text-decoration: none;
@@ -671,7 +683,8 @@ html.js .lang-fallback-label {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  flex: 1 1 120px;
+  flex: 1 1 290px;
+  min-width: 0;
 }
 
 .jump-field label {
@@ -684,6 +697,8 @@ html.js .lang-fallback-label {
 
 .jump-field select,
 .jump-field input {
+  width: 100%;
+  min-width: 0;
   appearance: none;
   min-height: 44px;
   padding: 0 12px;
