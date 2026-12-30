@@ -5,8 +5,8 @@ const ROOT = path.resolve(import.meta.dirname, "..");
 const DATA_ROOT = "/Users/priyansbrahmbhatt/Dev/GitaWisdom/ShlokDeep/ShlokDeep/Resources/Data";
 const SITE_URL = "https://priyans.com";
 const APP_ID = "6840352548";
-const APP_STORE_URL = `https://apps.apple.com/app/id${APP_ID}`;
-const TODAY = new Date().toISOString().slice(0, 10);
+const APP_STORE_URL = `https://apps.apple.com/app/apple-store/id${APP_ID}?pt=119992202&amp;ct=priyans-gita&amp;mt=8`;
+const MODIFIED = "2026-12-30";
 
 const SPEAKER_NAMES = {
   krishna: "Krishna",
@@ -123,13 +123,14 @@ function loadAllVerses(chapters) {
   return { all, byId };
 }
 
-function lampBandHTML({ heading = "Hear this verse", body = "Listen in Sanskrit, English, Hindi and Gujarati in ShlokDeep. Read offline, or keep a verse on your Home Screen." } = {}) {
+function lampBandHTML({ heading = "Keep this verse in ShlokDeep" } = {}) {
   return `<section class="lamp-band" aria-label="ShlokDeep iOS app">
+  <figure class="store-qr" aria-hidden="true"><img src="/assets/store-gita.png" width="141" height="141" alt="" loading="lazy"><figcaption>Scan for the app</figcaption></figure>
   <div class="lamp-top">
     <img src="/assets/shlokdeep.png" alt="ShlokDeep app icon" width="48" height="48">
     <h2 class="lamp-title">${esc(heading)}</h2>
   </div>
-  <p class="lamp-copy">${esc(body)}</p>
+  <p class="lamp-copy">Read all 700 verses offline and save favourites for free. Try computer-narrated translations in English, Hindi or Gujarati for free. Pro unlocks audio for every verse.</p>
   <a class="lamp-btn" href="${APP_STORE_URL}" rel="noopener">Get iOS App</a>
 </section>`;
 }
@@ -146,7 +147,7 @@ function pageShell({ title, description, canonical, activeNav, jsonLd, body }) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="apple-itunes-app" content="app-id=${APP_ID}">
+<meta name="apple-itunes-app" content="app-id=${APP_ID}, affiliate-data=pt=119992202&amp;ct=priyans-gita">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canonical}">
@@ -159,6 +160,7 @@ function pageShell({ title, description, canonical, activeNav, jsonLd, body }) {
 <link rel="icon" type="image/png" href="/assets/shlokdeep.png">
 <link rel="stylesheet" href="/gita/style.css">
 ${ldTags}
+<link rel="stylesheet" href="/assets/store-qr.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to verse</a>
@@ -260,8 +262,7 @@ ${chapterRows}
 </section>
 
 ${lampBandHTML({
-    heading: "Read and listen offline in ShlokDeep",
-    body: "All 700 verses free on iPhone and iPad. Listen in Sanskrit, English, Hindi and Gujarati, read offline, or keep a daily verse on your Home Screen."
+    heading: "Read and listen offline in ShlokDeep"
   })}
 
 <section class="section-block" aria-label="Browse by topic">
@@ -340,8 +341,7 @@ ${verseRows}
 </section>
 
 ${lampBandHTML({
-      heading: `Hear Chapter ${ch.number} in ShlokDeep`,
-      body: "Listen in Sanskrit, English, Hindi and Gujarati in ShlokDeep. Read offline, or keep a verse on your Home Screen."
+      heading: `Read Chapter ${ch.number} offline`
     })}
 
 <nav class="prev-next" aria-label="Adjacent chapters">
@@ -506,8 +506,8 @@ ${lampBandHTML()}
         description: desc,
         url: `${SITE_URL}/gita/chapter-${v.chapter}/verse-${v.verse}/`,
         inLanguage: ["sa", "en", "hi", "gu"],
-        datePublished: TODAY,
-        dateModified: TODAY,
+        datePublished: "2026-12-28",
+        dateModified: MODIFIED,
         isPartOf: { "@type": "Chapter", name: `Chapter ${v.chapter}: ${ch.title}`, url: `${SITE_URL}/gita/chapter-${v.chapter}/` }
       },
       {
@@ -572,8 +572,7 @@ ${indexRows}
   </ul>
 </section>
 ${lampBandHTML({
-        heading: "Explore Guided Paths in ShlokDeep",
-        body: "Read every verse offline and listen in Sanskrit, English, Hindi and Gujarati on iPhone and iPad."
+        heading: "Explore the Gita offline"
       })}`
     })
   );
@@ -622,8 +621,7 @@ ${verseRows}
 </section>
 
 ${lampBandHTML({
-      heading: `Hear these verses in ShlokDeep`,
-      body: "Listen in Sanskrit, English, Hindi and Gujarati in ShlokDeep. Read offline, or keep a verse on your Home Screen."
+      heading: `Save these verses in ShlokDeep`
     })}
 
 <section class="section-block" aria-label="More topics">
@@ -675,15 +673,15 @@ function buildSitemaps(chapters, themes, allVerses) {
 
   const gitaXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${gitaUrls.map((u) => `  <url><loc>${u.loc}</loc><lastmod>${TODAY}</lastmod><priority>${u.priority}</priority></url>`).join("\n")}
+${gitaUrls.map((u) => `  <url><loc>${u.loc}</loc><lastmod>${MODIFIED}</lastmod><priority>${u.priority}</priority></url>`).join("\n")}
 </urlset>
 `;
   writeOut("sitemap-gita.xml", gitaXml);
 
   const indexXml = `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <sitemap><loc>${SITE_URL}/sitemap-times-tables.xml</loc><lastmod>${TODAY}</lastmod></sitemap>
-  <sitemap><loc>${SITE_URL}/sitemap-gita.xml</loc><lastmod>${TODAY}</lastmod></sitemap>
+  <sitemap><loc>${SITE_URL}/sitemap-times-tables.xml</loc><lastmod>${MODIFIED}</lastmod></sitemap>
+  <sitemap><loc>${SITE_URL}/sitemap-gita.xml</loc><lastmod>${MODIFIED}</lastmod></sitemap>
 </sitemapindex>
 `;
   writeOut("sitemap.xml", indexXml);

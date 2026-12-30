@@ -29,8 +29,23 @@ const titles = new Set();
 const descs = new Set();
 const errors = [];
 
-function auditSection(pages, { sitemapText, appId, requireHeaderClass, requireCtaClass }) {
-  let canonicalCount = 0;
+const listed = new Set();
+for (const xml of [sitemapMath, sitemapGita]) {
+  for (const [, loc] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    const url = new URL(loc);
+    const page = url.pathname.endsWith("/") ? url.pathname + "index.html" : url.pathname;
+    const file = path.join(ROOT, page);
+    if (url.origin !== "https://priyans.com" || !fs.statSync(file, { throwIfNoEntry: false })?.isFile()) {
+      errors.push(`Sitemap destination missing: ${loc}`);
+    }
+    if (listed.has(loc)) errors.push(`Duplicate sitemap destination: ${loc}`);
+    listed.add(loc);
+  }
+}
+
+function auditSection(pages, { sitemapText, appId, campaign, requireHeaderClass, requireCtaClass }) {
+  const params = `pt=119992202&amp;ct=priyans-${campaign}`;
+  const storeURL = `https://apps.apple.com/app/apple-store/id${appId}?${params}&amp;mt=8`;
   for (const rel of pages) {
     const html = fs.readFileSync(path.join(ROOT, rel), "utf8");
     const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
@@ -47,14 +62,23 @@ function auditSection(pages, { sitemapText, appId, requireHeaderClass, requireCt
 
     if (!canonical) errors.push(`${rel}: missing canonical`);
     else {
-      canonicalCount++;
       if (!sitemapText.includes(`<loc>${canonical}</loc>`)) {
         errors.push(`${rel}: missing from sitemap (${canonical})`);
       }
     }
 
-    if (!html.includes(`name="apple-itunes-app" content="app-id=${appId}"`)) {
+    if (!html.includes(`name="apple-itunes-app" content="app-id=${appId}, affiliate-data=${params}"`)) {
       errors.push(`${rel}: missing apple-itunes-app banner (${appId})`);
+    }
+    const links = [...html.matchAll(/href="(https:\/\/apps\.apple\.com\/[^"]+)"/g)];
+    if (links.length === 0 || links.some(([, url]) => url !== storeURL)) {
+      errors.push(`${rel}: incorrect or missing campaign link`);
+    }
+    if (!html.includes(`src="/assets/store-${campaign}.png"`)) {
+      errors.push(`${rel}: missing campaign QR code`);
+    }
+    if (html.includes("Listen in Sanskrit") || html.includes("Practise offline, with handwriting.")) {
+      errors.push(`${rel}: unsupported app claim`);
     }
     if (requireHeaderClass && !html.includes(requireHeaderClass)) {
       errors.push(`${rel}: missing top header App Store CTA`);
@@ -79,24 +103,29 @@ function auditSection(pages, { sitemapText, appId, requireHeaderClass, requireCt
       if (!fs.existsSync(target)) errors.push(`${rel}: broken internal link ${m[1]}`);
     }
   }
-  return canonicalCount;
 }
 
-const mathCanon = auditSection(mathPages, {
+auditSection(mathPages, {
   sitemapText: sitemapMath,
   appId: "1456677395",
+  campaign: "math",
   requireHeaderClass: "header-cta",
   requireCtaClass: "cta-band"
 });
 
-const gitaCanon = gitaPages.length
-  ? auditSection(gitaPages, {
-      sitemapText: sitemapGita,
-      appId: "6840352548",
-      requireHeaderClass: "nav-app",
-      requireCtaClass: "lamp-band"
-    })
-  : 0;
+auditSection(gitaPages, {
+  sitemapText: sitemapGita,
+  appId: "6840352548",
+  campaign: "gita",
+  requireHeaderClass: "nav-app",
+  requireCtaClass: "lamp-band"
+});
+
+auditSection(["record-me/index.html"], {
+  sitemapText: sitemapMath,
+  appId: "1479495628",
+  campaign: "record"
+});
 
 if (!robots.includes("Sitemap: https://priyans.com/sitemap.xml")) {
   errors.push("robots.txt missing sitemap URL");
@@ -108,7 +137,7 @@ if (/\bgreen\b|#00ff|#22c55e|#16a34a|#10b981|#34c759/i.test(mathCss)) {
   errors.push("times-tables/style.css contains green");
 }
 
-console.log(`Checked ${mathPages.length} /times-tables/ + ${gitaPages.length} /gita/ = ${mathPages.length + gitaPages.length} pages (${titles.size} unique titles, ${descs.size} unique descriptions, ${mathCanon + gitaCanon} sitemap URLs).`);
+console.log(`Checked ${mathPages.length} /times-tables/ + ${gitaPages.length} /gita/ + 1 /record-me/ = ${mathPages.length + gitaPages.length + 1} pages (${titles.size} unique titles, ${descs.size} unique descriptions, ${listed.size} sitemap URLs).`);
 if (errors.length) {
   console.error("SEO CHECK FAILED:\n" + errors.slice(0, 30).map((e) => "- " + e).join("\n"));
   if (errors.length > 30) console.error(`...and ${errors.length - 30} more errors`);

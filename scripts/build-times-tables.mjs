@@ -4,8 +4,8 @@ import path from "node:path";
 const ROOT = path.resolve(import.meta.dirname, "..");
 const SITE_URL = "https://priyans.com";
 const APP_ID = "1456677395";
-const APP_STORE_URL = `https://apps.apple.com/app/id${APP_ID}`;
-const TODAY = "2026-12-28";
+const APP_STORE_URL = `https://apps.apple.com/app/apple-store/id${APP_ID}?pt=119992202&amp;ct=priyans-math&amp;mt=8`;
+const MODIFIED = "2026-12-30";
 
 const TABLES = [
   {
@@ -449,15 +449,16 @@ function ctaBandHTML() {
         <p class="cta-app-sub">For iPhone and iPad · Ages 6 to 10</p>
       </div>
     </div>
-    <p class="cta-lead">Practise offline, with handwriting. No ads, no accounts.</p>
+    <p class="cta-lead">Play Daily Ten offline for free. Try handwriting in three games, then unlock it with the one-time Family pack.</p>
     <div class="cta-actions">
       <a class="appstore-badge" href="${APP_STORE_URL}" rel="noopener">${appStoreBadgeSVG()}</a>
-      <p class="cta-price">Free on iPhone &amp; iPad · No ads, no subscriptions</p>
+      <p class="cta-price">No ads, accounts or subscriptions</p>
     </div>
   </div>
   <div class="cta-shot">
     <img src="/assets/math-practice-write.png" alt="Handwriting answer 48 for 6 times 8 in the Math Practice iOS app" width="540" height="565" loading="lazy">
   </div>
+  <figure class="store-qr" aria-hidden="true"><img src="/assets/store-math.png" width="141" height="141" alt="" loading="lazy"><figcaption>Scan for the app</figcaption></figure>
 </section>`;
 }
 
@@ -503,7 +504,7 @@ function pageShell({ title, description, canonical, activeNav, jsonLd, body, wra
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="${description}">
-<meta name="apple-itunes-app" content="app-id=${APP_ID}">
+<meta name="apple-itunes-app" content="app-id=${APP_ID}, affiliate-data=pt=119992202&amp;ct=priyans-math">
 <link rel="canonical" href="${canonical}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${canonical}">
@@ -515,6 +516,7 @@ function pageShell({ title, description, canonical, activeNav, jsonLd, body, wra
 <link rel="preload" href="/assets/fonts/BricolageGrotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/times-tables/style.css">
 ${ldScripts}
+<link rel="stylesheet" href="/assets/store-qr.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to practice</a>
@@ -815,7 +817,7 @@ function buildWorksheets() {
           <button type="button" class="btn-primary" data-ws-print>Print / Save PDF</button>
           <button type="button" class="btn-secondary" data-ws-shuffle>New questions</button>
         </div>
-        <p class="post-print-tip" data-post-print-tip hidden>Next: practise these offline on iPhone or iPad in <a href="${APP_STORE_URL}" rel="noopener">Math Practice</a>.</p>
+        <p class="post-print-tip" data-post-print-tip hidden>For offline times tables practice on iPhone or iPad, try <a href="${APP_STORE_URL}" rel="noopener">Math Practice</a>.</p>
       </div>
     </div>
   </div>
@@ -876,7 +878,7 @@ ${ctaBandHTML()}
 // 4. Speed Check page: /times-tables/speed-test/
 function buildSpeedTest() {
   const body = `<div class="page-top">
-  <h1>Times tables speed check</h1>
+  <h1>Times tables speed test</h1>
 </div>
 
 <div class="hero-grid" data-speed-root>
@@ -964,8 +966,8 @@ ${ctaBandHTML()}`;
   writeOut(
     "times-tables/speed-test/index.html",
     pageShell({
-      title: "Times Tables Speed Test — Free 25-Question MTC Check",
-      description: "Practise the 25-question Multiplication Tables Check free online. Optional 6-second timer, on-screen keypad and instant recap of tricky facts. No ads.",
+      title: "Multiplication Speed Test – 25 Free Times Tables Questions",
+      description: "Test your times tables up to 12 × 12. Try 25 questions with or without a 6-second timer, then practise the facts you missed. Free Year 4 MTC practice.",
       canonical: `${SITE_URL}/times-tables/speed-test/`,
       activeNav: "speed",
       jsonLd,
@@ -1181,7 +1183,7 @@ const GUIDES = [
 </ul>`,
     faqs: [
       { q: "What time of day works best for times tables practice?", a: "Before school or right after an afternoon snack works much better than right before bed when children are tired." },
-      { q: "How can my child practise handwriting answers without printing every day?", a: "The Math Practice iOS app for iPhone and iPad lets children write answers with a finger or Apple Pencil offline, with no ads or accounts." }
+      { q: "How can my child practise handwriting answers without printing every day?", a: "In Math Practice, try writing answers with a finger or Apple Pencil in three free Daily Ten games. The one-time Family pack unlocks unlimited handwriting in supported games." }
     ]
   }
 ];
@@ -1274,8 +1276,8 @@ ${ctaBandHTML()}
         headline: g.title,
         description: g.meta,
         url: `${SITE_URL}/times-tables/guides/${g.slug}/`,
-        datePublished: TODAY,
-        dateModified: TODAY,
+        datePublished: "2026-12-28",
+        dateModified: MODIFIED,
         author: { "@type": "Person", name: "Priyans Brahmbhatt", url: SITE_URL }
       },
       {
@@ -1315,7 +1317,7 @@ function buildChartPage() {
     <p class="chart-readout" data-chart-readout aria-live="polite">Tap any square</p>
     <button type="button" class="btn-primary" data-chart-print>Print / Save PDF poster</button>
   </div>
-  <p class="post-print-tip" data-post-print-tip hidden>Next: practise these offline on iPhone or iPad in <a href="${APP_STORE_URL}" rel="noopener">Math Practice</a>.</p>
+  <p class="post-print-tip" data-post-print-tip hidden>For offline times tables practice on iPhone or iPad, try <a href="${APP_STORE_URL}" rel="noopener">Math Practice</a>.</p>
 
   <div class="chart-card">
     <h2 class="chart-print-header">Times Tables Chart (1 to 12)</h2>
@@ -1519,7 +1521,7 @@ function buildYearWorksheetPages() {
         <button type="button" class="btn-secondary" data-year-shuffle>New questions</button>
       </div>
     </div>
-    <p class="post-print-tip" data-post-print-tip hidden>Next: practise these offline on iPhone or iPad in <a href="${APP_STORE_URL}" rel="noopener">Math Practice</a>.</p>
+    <p class="post-print-tip" data-post-print-tip hidden>For offline times tables practice on iPhone or iPad, try <a href="${APP_STORE_URL}" rel="noopener">Math Practice</a>.</p>
   </div>
 
   <div class="ws-preview-wrap" data-year-preview aria-live="polite"></div>
@@ -1583,7 +1585,7 @@ function buildSeoFiles() {
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url>
     <loc>${u.loc}</loc>
-    <lastmod>${TODAY}</lastmod>
+    <lastmod>${MODIFIED}</lastmod>
     <priority>${u.priority}</priority>
   </url>`).join("\n")}
 </urlset>
@@ -1596,9 +1598,9 @@ Sitemap: ${SITE_URL}/sitemap.xml
 `;
 
   writeOut("sitemap-times-tables.xml", sitemap);
-  const indexEntries = [`  <sitemap><loc>${SITE_URL}/sitemap-times-tables.xml</loc><lastmod>${TODAY}</lastmod></sitemap>`];
+  const indexEntries = [`  <sitemap><loc>${SITE_URL}/sitemap-times-tables.xml</loc><lastmod>${MODIFIED}</lastmod></sitemap>`];
   if (fs.existsSync(path.join(ROOT, "sitemap-gita.xml"))) {
-    indexEntries.push(`  <sitemap><loc>${SITE_URL}/sitemap-gita.xml</loc><lastmod>${TODAY}</lastmod></sitemap>`);
+    indexEntries.push(`  <sitemap><loc>${SITE_URL}/sitemap-gita.xml</loc><lastmod>${MODIFIED}</lastmod></sitemap>`);
   }
   const indexXml = `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

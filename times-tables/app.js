@@ -1,6 +1,7 @@
 (function () {
   "use strict";
 
+  var storeLink = document.querySelector(".header-cta").href;
   var ALL_TABLES = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 
   function randInt(min, max) {
@@ -234,7 +235,7 @@
         '<p class="quiz-recap-score">' + blockCorrect + " out of 10</p>" +
         trickyHTML +
         '<button type="button" class="btn-primary" data-quiz-keep-going>Keep practising</button>' +
-        '<p class="quiz-recap-link">Practise offline with <a href="https://apps.apple.com/app/id1456677395" rel="noopener">Math Practice for iPhone and iPad</a></p>';
+        '<p class="quiz-recap-link">Practise offline with <a href="' + storeLink + '" rel="noopener">Math Practice for iPhone and iPad</a></p>';
       recapBox.hidden = false;
 
       var keepBtn = recapBox.querySelector("[data-quiz-keep-going]");
@@ -1124,7 +1125,7 @@
         "</div>" +
         missedHTML +
         '<div class="ws-actions"><button type="button" class="btn-primary" data-speed-again>Try another 25</button></div>' +
-        '<p class="quiet-cta-line">For grown-ups: Practise offline with handwriting in <a href="https://apps.apple.com/app/id1456677395" rel="noopener">Math Practice for iPhone and iPad</a> — free to play, no ads, no subscriptions.</p>';
+        '<p class="quiet-cta-line">Try the free Tables Check offline in <a href="' + storeLink + '" rel="noopener">Math Practice for iPhone and iPad</a>. Track personal bests without ads or a subscription.</p>';
 
       var againBtn = recapArea.querySelector("[data-speed-again]");
       if (againBtn) againBtn.addEventListener("click", start);
